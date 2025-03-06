@@ -1,0 +1,78 @@
+.navbar {
+    width: 100%;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+    background-color: #1f2937;
+    color: white;
+  
+    .logo {
+      display: flex;
+      align-items: center;
+      font-weight: bold;
+      gap: 20px;
+      
+      img {
+        width: 40px;
+        height: 40px;
+        object-fit: contain;
+      }
+  
+      span {
+        font-size: 18px;
+        font-weight: bold;
+      }
+    }
+  
+    .icons {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+  
+      img {
+        width: 24px;
+        height: 24px;
+        cursor: pointer;
+      }
+  
+      .notification {
+        position: relative;
+  
+        img {
+          width: 24px;
+          height: 24px;
+        }
+      }
+  
+      .user {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(255, 255, 255, 0.1);
+        padding: 5px 10px;
+        border-radius: 12px;
+  
+        img {
+          width: 30px;
+          height: 30px;
+          border-radius: 50%;
+          object-fit: cover;
+        }
+  
+        .userNameAndRole{
+          span {
+            font-size: 14px;
+            display: flex;
+
+            &:first-child{
+              font-weight: bold;
+              padding-bottom: 2px;
+            }
+          }
+        }
+      }
+    }
+  }
+  

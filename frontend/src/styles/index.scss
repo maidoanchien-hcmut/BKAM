@@ -1,0 +1,35 @@
+@use "./variables.scss" as *;
+
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap');
+
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+a{
+  text-decoration: none;
+  color: inherit;
+}
+
+.main{
+  font-family: "Inter", sans-serif;
+  background-color: $main-bg;
+  color: $main-color;
+}
+
+.container{
+  display: flex;
+}
+
+.menuContainer{
+  width: 250px;
+  padding: 5px 20px;
+  border-right: 2px solid $soft-bg;
+}
+
+.contentContainer{
+  padding: 5px 20px;
+  width: 100%;
+}
