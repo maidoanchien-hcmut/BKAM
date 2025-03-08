@@ -31,6 +31,7 @@ function App() {
         { path: "/hardwares", element: <Hardwares /> },
         { path: "/licenses", element: <Licenses /> },
         { path: "/products/:id", element: <Product /> },
+        { path: "/add", element: <Add />}
       ],
     },
     {
