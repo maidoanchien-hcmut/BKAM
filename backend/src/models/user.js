@@ -4,27 +4,54 @@ import sequelize from "../config/db";
 const User = sequelize.define(
   "User",
   {
-    id: {
+    User_ID: {
       type: DataTypes.INTEGER,
       autoIncrement: true,
       primaryKey: true,
     },
-    username: {
+    Full_Name: {
       type: DataTypes.STRING,
       allowNull: false,
     },
-    email: {
+    Email: {
       type: DataTypes.STRING,
       allowNull: false,
       unique: true,
+      validate: {
+        isEmail: true, // Kiểm tra định dạng email
+      },
     },
-    password: {
+    Role_ID: {
+      type: DataTypes.INTEGER,
+      allowNull: false,
+    },
+    Department_ID: {
+      type: DataTypes.INTEGER,
+      allowNull: false,
+    },
+    Created_At: {
       type: DataTypes.STRING,
       allowNull: false,
+      defaultValue: new Date().toLocaleString("vi-VN", {
+        weekday: "long",
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+      }),
+    },
+    Updated_At: {
+      type: DataTypes.STRING,
+      allowNull: false,
+      defaultValue: new Date().toLocaleString("vi-VN", {
+        weekday: "long",
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+      }),
     },
   },
   {
-    timestamps: true, // Automatically add createdAt and updatedAt fields
+    timestamps: false, // Vô hiệu hóa createdAt và updatedAt mặc định của Sequelize
   }
 );
 
