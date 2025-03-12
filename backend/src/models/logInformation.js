@@ -1,51 +1,48 @@
-const { DataTypes } = require("sequelize");
-import sequelize from "../config/db";
+const { DataTypes } = require('sequelize');
 
-const LogInformation = sequelize.define(
-  "LogInformation",
-  {
+module.exports = (sequelize, DataTypes) => {
+  const LogInformations = sequelize.define('LogInformations', {
     Log_ID: {
       type: DataTypes.INTEGER,
-      autoIncrement: true,
       primaryKey: true,
+      autoIncrement: true,
     },
     User_ID: {
       type: DataTypes.INTEGER,
-      allowNull: false,
+      allowNull: true,
     },
     Action: {
-      type: DataTypes.STRING,
+      type: DataTypes.STRING(255),
       allowNull: false,
     },
     Asset_ID: {
       type: DataTypes.INTEGER,
-      allowNull: false,
+      allowNull: true,
     },
     Timestamp: {
-      type: DataTypes.STRING,
+      type: DataTypes.STRING(255),
       allowNull: false,
-      defaultValue: new Date().toLocaleString("vi-VN", {
+      defaultValue: new Date().toLocaleString("en-EN", {
+        weekday: "long",
         day: "2-digit",
         month: "2-digit",
         year: "numeric",
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-        hour12: true,
       }),
     },
     Status: {
-      type: DataTypes.ENUM("Success", "Failed"),
+      type: DataTypes.ENUM('Success', 'Failed'),
       allowNull: false,
     },
     IP_Address: {
-      type: DataTypes.STRING,
-      allowNull: false, // Nếu bạn muốn lưu IP, có thể sử dụng middleware trong Express để lấy IP
+      type: DataTypes.STRING(255),
+      allowNull: false,
     },
-  },
-  {
-    timestamps: false,
-  }
-);
+  }, {
+    timestamps: false, // Disable automatic timestamps (createdAt, updatedAt)
+    tableName: 'LogInformations', // Explicitly set table name
+    charset: 'utf8mb4', // Match SQL charset
+    collate: 'utf8mb4_bin', // Match SQL collation
+  });
 
-export default LogInformation;
+  return LogInformations;
+};

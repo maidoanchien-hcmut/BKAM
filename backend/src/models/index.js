@@ -1,82 +1,102 @@
-import sequelize from "../config/db";
-import AssetType from "./assetType";
-import Vendor from "./vendor";
-import Location from "./location";
-import LogInformation from "./logInformation";
-import Department from "./department";
-import Maintenance from "./maintenance";
-import Role from "./role";
-import Software from "./software";
-import SoftwareStatusOnDevice from "./softwareStatusOnDevice";
-import Asset from "./asset";
-import User from "./user";
+const sequelize = require("../config/db");
+const { Sequelize } = require("sequelize");
+
+const db = {};
+db.sequelize = sequelize;
+db.Sequelize = Sequelize;
+
+db.asset = require('./asset')(sequelize, Sequelize);
+db.assetType = require('./assetType')(sequelize, Sequelize);
+db.department = require('./department')(sequelize, Sequelize);
+db.location = require('./location')(sequelize, Sequelize);
+db.logInformation = require('./logInformation')(sequelize, Sequelize);
+db.maintenance = require('./maintenance')(sequelize, Sequelize);
+db.role = require('./role')(sequelize, Sequelize);
+db.software = require('./software')(sequelize, Sequelize);
+db.softwareStatusOnDevice = require('./softwareStatusOnDevice')(sequelize, Sequelize);
+db.user = require('./user')(sequelize, Sequelize);
+db.vendor = require('./vendor')(sequelize, Sequelize);
 
 //asset.js
-Asset.belongsTo(AssetType, { foreignKey: "Asset_Type_ID" });
-AssetType.hasMany(Asset);
-
-Asset.belongsTo(Vendor, { foreignKey: "Vendor_ID" });
-Vendor.hasMany(Asset);
-
-Asset.belongsTo(Location, { foreignKey: "Location_ID" });
-Location.hasMany(Asset);
+db.asset.belongsTo(db.assetType, { 
+  foreignKey: 'Asset_Type_ID',
+  onDelete: 'SET NULL',
+  onUpdate: 'CASCADE',
+});
+db.asset.belongsTo(db.location, { 
+  foreignKey: 'Location_ID',
+  onDelete: 'SET NULL',
+  onUpdate: 'CASCADE',
+});
+db.asset.belongsTo(db.vendor, { 
+  foreignKey: 'Vendor_ID',
+  onDelete: 'SET NULL',
+  onUpdate: 'CASCADE',
+});
 
 //logInformation.js
-LogInformation.belongsTo(Asset, { foreignKey: "Asset_ID" });
-Asset.hasMany(LogInformation);
-
-LogInformation.belongsTo(User, { foreignKey: "User_ID" });
-User.hasMany(LogInformation);
+db.logInformation.belongsTo(db.user, { 
+  foreignKey: 'User_ID',
+  onDelete: 'SET NULL',
+  onUpdate: 'CASCADE',
+});
+db.logInformation.belongsTo(db.asset, {
+  foreignKey: 'Asset_ID',
+  onDelete: 'SET NULL',
+  onUpdate: 'CASCADE',
+});
 
 //maintenance.js
-Maintenance.belongsTo(Asset, { foreignKey: "Asset_ID" });
-Asset.hasMany(Maintenance);
-
-Maintenance.belongsTo(Vendor, { foreignKey: "Vendor_ID" });
-Vendor.hasMany(Maintenance);
+db.maintenance.belongsTo(db.asset, {
+  foreignKey: 'Asset_ID',
+  onDelete: 'SET NULL',
+  onUpdate: 'CASCADE',
+});
+db.maintenance.belongsTo(db.vendor, {
+  foreignKey: 'Vendor_ID',
+  onDelete: 'SET NULL',
+  onUpdate: 'CASCADE',
+});
 
 //software.js
-Software.belongsTo(Asset, { foreignKey: "Asset_ID" });
-Asset.hasMany(Software);
+db.software.belongsTo(db.asset, {
+  foreignKey: 'Asset_ID',
+  onDelete: 'SET NULL',
+  onUpdate: 'CASCADE',
+});
 
 //softwareStatusOnDevice.js
-SoftwareStatusOnDevice.belongsTo(Asset, { foreignKey: "Asset_ID" });
-Asset.hasMany(SoftwareStatusOnDevice);
-
-SoftwareStatusOnDevice.belongsTo(Software, { foreignKey: "Software_ID" });
-Software.hasOne(SoftwareStatusOnDevice);
+db.softwareStatusOnDevice.belongsTo(db.asset, {
+  foreignKey: 'Asset_ID',
+  onDelete: 'SET NULL',
+  onUpdate: 'CASCADE',
+});
+db.softwareStatusOnDevice.belongsTo(db.software, {
+  foreignKey: 'Software_ID',
+  onDelete: 'SET NULL',
+  onUpdate: 'CASCADE',
+});
 
 //user.js
-User.belongsTo(Role, { foreignKey: "Role_ID" });
-Role.hasMany(User);
+db.user.belongsTo(db.role, {
+  foreignKey: 'Role_ID',
+  onDelete: 'SET NULL',
+  onUpdate: 'CASCADE',
+});
+db.user.belongsTo(db.department, {
+  foreignKey: 'Department_ID',
+  onDelete: 'SET NULL',
+  onUpdate: 'CASCADE',
+});
 
-User.belongsTo(Department, { foreignKey: "Department_ID" });
-Department.hasMany(User);
 
 const syncDatabase = async () => {
   try {
-    await sequelize.sync({ force: true });
+    await db.sequelize.sync({ force: true });
     console.log("Database synced successfully.");
   } catch (error) {
     console.error("Error syncing database:", error);
   }
 };
 
-// module.exports = {
-//   syncDatabase
-// }
-
-module.exports = {
-  Role,
-  Software,
-  SoftwareStatusOnDevice,
-  Asset,
-  AssetType,
-  Location,
-  Vendor,
-  LogInformation,
-  Department,
-  Maintenance,
-  User,
-  syncDatabase,
-};
+module.exports = syncDatabase;

@@ -1,11 +1,11 @@
-import authRouter from './auth'
+const express = require("express");
 
-const initRoutes = (app) => {
-    app.use('/api/v1/auth', authRouter)
+const router = express.Router();
 
-    return app.use('/', (req, res) => {
-        res.send('server on...')
-    })
-}
+// Import các route
+const assetRoutes = require("./assetRoutes"); // Kiểm tra đường dẫn
 
-export default initRoutes
+// Sử dụng route
+router.use("/assets", assetRoutes);
+
+module.exports = router;

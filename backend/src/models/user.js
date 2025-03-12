@@ -1,38 +1,33 @@
-const { DataTypes } = require("sequelize");
-import sequelize from "../config/db";
+const { DataTypes } = require('sequelize');
 
-const User = sequelize.define(
-  "User",
-  {
+module.exports = (sequelize, DataTypes) => {
+  const Users = sequelize.define('Users', {
     User_ID: {
       type: DataTypes.INTEGER,
-      autoIncrement: true,
       primaryKey: true,
+      autoIncrement: true,
     },
     Full_Name: {
-      type: DataTypes.STRING,
+      type: DataTypes.STRING(255),
       allowNull: false,
     },
     Email: {
-      type: DataTypes.STRING,
+      type: DataTypes.STRING(255),
       allowNull: false,
       unique: true,
-      validate: {
-        isEmail: true, // Kiểm tra định dạng email
-      },
     },
     Role_ID: {
       type: DataTypes.INTEGER,
-      allowNull: false,
+      allowNull: true,
     },
     Department_ID: {
       type: DataTypes.INTEGER,
-      allowNull: false,
+      allowNull: true,
     },
     Created_At: {
-      type: DataTypes.STRING,
+      type: DataTypes.STRING(255),
       allowNull: false,
-      defaultValue: new Date().toLocaleString("vi-VN", {
+      defaultValue: new Date().toLocaleString("en-EN", {
         weekday: "long",
         day: "2-digit",
         month: "2-digit",
@@ -40,19 +35,21 @@ const User = sequelize.define(
       }),
     },
     Updated_At: {
-      type: DataTypes.STRING,
+      type: DataTypes.STRING(255),
       allowNull: false,
-      defaultValue: new Date().toLocaleString("vi-VN", {
+      defaultValue: new Date().toLocaleString("en-EN", {
         weekday: "long",
         day: "2-digit",
         month: "2-digit",
         year: "numeric",
       }),
     },
-  },
-  {
-    timestamps: false, // Vô hiệu hóa createdAt và updatedAt mặc định của Sequelize
-  }
-);
+  }, {
+    timestamps: false,
+    tableName: 'Users',
+    charset: 'utf8mb4',
+    collate: 'utf8mb4_bin',
+  });
 
-export default User;
+  return Users;
+};

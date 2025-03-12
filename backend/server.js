@@ -1,10 +1,11 @@
-import express from "express";
+const express = require("express");
 require("dotenv").config();
-import cors from "cors";
-import initRoutes from "./src/routes/index";
-import { syncDatabase } from "./src/models";
+const cors = require("cors");
+const routes = require("./src/routes");
+const syncDatabase = require("./src/models/index.js");
 
 const app = express();
+app.use(routes);
 app.use(
   cors({
     origin: process.env.CLIENT_URL,
@@ -15,7 +16,6 @@ app.use(
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-initRoutes(app);
 syncDatabase();
 
 const port = process.env.PORT || 8888;
