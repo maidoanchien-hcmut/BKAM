@@ -26,7 +26,7 @@ module.exports = (sequelize, DataTypes) => {
     Installation_Date: {
       type: DataTypes.STRING(255),
       allowNull: false,
-      defaultValue: new Date().toLocaleString("en-EN", {
+      defaultValue: new Date().toLocaleString("en-GB", {
         weekday: "long",
         day: "2-digit",
         month: "2-digit",
@@ -44,12 +44,22 @@ module.exports = (sequelize, DataTypes) => {
     Created_At: {
       type: DataTypes.STRING(255),
       allowNull: false,
-      defaultValue: 'Thứ Ba, 11/03/2025',
+      defaultValue: new Date().toLocaleString("en-GB", {
+        weekday: "long",
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+      }),
     },
     Updated_At: {
       type: DataTypes.STRING(255),
       allowNull: false,
-      defaultValue: 'Thứ Ba, 11/03/2025',
+      defaultValue: new Date().toLocaleString("en-GB", {
+        weekday: "long",
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+      }),
     },
   }, {
     timestamps: false, // Disable automatic timestamp fields

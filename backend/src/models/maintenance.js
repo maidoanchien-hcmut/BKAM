@@ -26,7 +26,7 @@ module.exports = (sequelize, DataTypes) => {
     Maintenance_Date: {
       type: DataTypes.STRING(255),
       allowNull: false,
-      defaultValue: new Date().toLocaleString("en-EN", {
+      defaultValue: new Date().toLocaleString("en-GB", {
         weekday: "long",
         day: "2-digit",
         month: "2-digit",
@@ -36,7 +36,7 @@ module.exports = (sequelize, DataTypes) => {
     Next_Scheduled_Date: {
       type: DataTypes.STRING(255),
       allowNull: false,
-      defaultValue: new Date().toLocaleString("en-EN", {
+      defaultValue: new Date().toLocaleString("en-GB", {
         weekday: "long",
         day: "2-digit",
         month: "2-digit",
@@ -50,7 +50,7 @@ module.exports = (sequelize, DataTypes) => {
     Created_At: {
       type: DataTypes.STRING(255),
       allowNull: false,
-      defaultValue: new Date().toLocaleString("en-EN", {
+      defaultValue: new Date().toLocaleString("en-GB", {
         weekday: "long",
         day: "2-digit",
         month: "2-digit",
@@ -60,7 +60,7 @@ module.exports = (sequelize, DataTypes) => {
     Updated_At: {
       type: DataTypes.STRING(255),
       allowNull: false,
-      defaultValue: new Date().toLocaleString("en-EN", {
+      defaultValue: new Date().toLocaleString("en-GB", {
         weekday: "long",
         day: "2-digit",
         month: "2-digit",
