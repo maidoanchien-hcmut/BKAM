@@ -1,40 +1,28 @@
-const { DataTypes } = require("sequelize");
-import sequelize from "../config/db";
-const Asset = require("./asset");
-const Software = require("./software");
+const { DataTypes } = require('sequelize');
 
-const SoftwareStatusOnDevice = sequelize.define(
-  "SoftwareStatusOnDevice",
-  {
+module.exports = (sequelize, DataTypes) => {
+  const SoftwareStatusOnDevices = sequelize.define('SoftwareStatusOnDevices', {
     Status_ID: {
       type: DataTypes.INTEGER,
-      autoIncrement: true,
       primaryKey: true,
+      autoIncrement: true,
     },
     Asset_ID: {
       type: DataTypes.INTEGER,
-      allowNull: false,
-      references: {
-        model: Asset,
-        key: "Asset_ID",
-      },
+      allowNull: true,
     },
     Software_ID: {
       type: DataTypes.INTEGER,
-      allowNull: false,
-      references: {
-        model: Software,
-        key: "Software_ID",
-      },
+      allowNull: true,
     },
     Installation_Status: {
-      type: DataTypes.ENUM("Installed", "Not Installed", "Corrupted"),
+      type: DataTypes.ENUM('Installed', 'Not Installed', 'Corrupted'),
       allowNull: false,
     },
     Last_Checked: {
-      type: DataTypes.STRING,
+      type: DataTypes.STRING(255),
       allowNull: false,
-      defaultValue: new Date().toLocaleString("vi-VN", {
+      defaultValue: new Date().toLocaleString("en-GB", {
         weekday: "long",
         day: "2-digit",
         month: "2-digit",
@@ -42,18 +30,13 @@ const SoftwareStatusOnDevice = sequelize.define(
       }),
     },
     Health_Status: {
-      type: DataTypes.ENUM(
-        "Up-to-date",
-        "Outdated",
-        "Not Installed",
-        "Corrupted"
-      ),
+      type: DataTypes.ENUM('Up-to-date', 'Outdated', 'Not Installed', 'Corrupted'),
       allowNull: false,
     },
     Created_At: {
-      type: DataTypes.STRING,
+      type: DataTypes.STRING(255),
       allowNull: false,
-      defaultValue: new Date().toLocaleString("vi-VN", {
+      defaultValue: new Date().toLocaleString("en-GB", {
         weekday: "long",
         day: "2-digit",
         month: "2-digit",
@@ -61,19 +44,21 @@ const SoftwareStatusOnDevice = sequelize.define(
       }),
     },
     Updated_At: {
-      type: DataTypes.STRING,
+      type: DataTypes.STRING(255),
       allowNull: false,
-      defaultValue: new Date().toLocaleString("vi-VN", {
+      defaultValue: new Date().toLocaleString("en-GB", {
         weekday: "long",
         day: "2-digit",
         month: "2-digit",
         year: "numeric",
       }),
     },
-  },
-  {
-    timestamps: false,
-  }
-);
+  }, {
+    timestamps: false, // Disable automatic timestamps since we manage Created_At and Updated_At manually
+    tableName: 'SoftwareStatusOnDevices', // Explicitly set the table name
+    charset: 'utf8mb4', // Match the SQL table's charset
+    collate: 'utf8mb4_bin', // Match the SQL table's collation
+  });
 
-export default SoftwareStatusOnDevice;
+  return SoftwareStatusOnDevices;
+};

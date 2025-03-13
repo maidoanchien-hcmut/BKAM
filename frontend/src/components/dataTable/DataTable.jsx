@@ -2,7 +2,7 @@ import { Link } from "react-router";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
 import "./dataTable.scss";
 
-const DataTable = ({ columns, rows, slug }) => {
+const DataTable = ({ columns, rows, slug}) => {
   const handleDelete = (id) => {
     console.log(`Deleting item with ID: ${id}`);
     // Add API call or delete logic here
@@ -13,14 +13,20 @@ const DataTable = ({ columns, rows, slug }) => {
     field: "action",
     headerName: "Action",
     width: 200,
+    headerAlign:'center',
     renderCell: (params) => (
       <div className="action">
-        <Link to={`/${slug}/${params.row.id}`}>
-          <img src="/view.svg" alt="View" />
-        </Link>
+        <div className="view">
+          <Link to={`/${slug}/${params.row.id}`}>
+            <img src="/view.svg" alt="View" />
+          </Link>
+        </div>
         <div className="delete" onClick={() => handleDelete(params.row.id)}>
           <img src="/delete.svg" alt="Delete" />
         </div>
+        <Link to={`/add`}>
+          <img src="/copy.svg" alt="Copy" />
+        </Link>
       </div>
     ),
   };
@@ -31,10 +37,11 @@ const DataTable = ({ columns, rows, slug }) => {
         className="dataGrid"
         rows={rows}
         columns={[...columns, actionColumn]}
+        // columns={columns}
         initialState={{
           pagination: {
             paginationModel: {
-              pageSize: 5,
+              pageSize: 10,
             },
           },
         }}

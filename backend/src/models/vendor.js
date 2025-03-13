@@ -1,41 +1,36 @@
-const { DataTypes } = require("sequelize");
-import sequelize from "../config/db";
+const { DataTypes } = require('sequelize');
 
-const Vendor = sequelize.define(
-  "Vendor",
-  {
+module.exports = (sequelize, DataTypes) => {
+  const Vendors = sequelize.define('Vendors', {
     Vendor_ID: {
       type: DataTypes.INTEGER,
-      autoIncrement: true,
       primaryKey: true,
+      autoIncrement: true,
     },
     Vendor_Name: {
-      type: DataTypes.STRING,
+      type: DataTypes.STRING(255),
       allowNull: false,
     },
     Contact_Person: {
-      type: DataTypes.STRING,
+      type: DataTypes.STRING(255),
       allowNull: false,
     },
     Email: {
-      type: DataTypes.STRING,
+      type: DataTypes.STRING(255),
       allowNull: false,
-      validate: {
-        isEmail: true,
-      },
     },
     Phone: {
       type: DataTypes.STRING(20),
       allowNull: false,
     },
     Location: {
-      type: DataTypes.STRING,
+      type: DataTypes.STRING(255),
       allowNull: false,
     },
     Created_At: {
-      type: DataTypes.STRING,
+      type: DataTypes.STRING(255),
       allowNull: false,
-      defaultValue: new Date().toLocaleString("vi-VN", {
+      defaultValue: new Date().toLocaleString("en-GB", {
         weekday: "long",
         day: "2-digit",
         month: "2-digit",
@@ -43,19 +38,21 @@ const Vendor = sequelize.define(
       }),
     },
     Updated_At: {
-      type: DataTypes.STRING,
+      type: DataTypes.STRING(255),
       allowNull: false,
-      defaultValue: new Date().toLocaleString("vi-VN", {
+      defaultValue: new Date().toLocaleString("en-GB", {
         weekday: "long",
         day: "2-digit",
         month: "2-digit",
         year: "numeric",
       }),
     },
-  },
-  {
+  }, {
     timestamps: false,
-  }
-);
+    tableName: 'Vendors',
+    charset: 'utf8mb4',
+    collate: 'utf8mb4_bin',
+  });
 
-export default Vendor;
+  return Vendors;
+};

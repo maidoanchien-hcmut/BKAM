@@ -1,50 +1,32 @@
-const { DataTypes } = require("sequelize");
-import sequelize from "../config/db";
-const Asset = require("./asset");
-const Vendor = require("./vendor");
+const { DataTypes } = require('sequelize');
 
-const Maintenance = sequelize.define(
-  "Maintenance",
-  {
+module.exports = (sequelize, DataTypes) => {
+  const Maintenances = sequelize.define('Maintenances', {
     Maintenance_ID: {
       type: DataTypes.INTEGER,
-      autoIncrement: true,
       primaryKey: true,
+      autoIncrement: true,
     },
     Asset_ID: {
       type: DataTypes.INTEGER,
-      allowNull: false,
-      references: {
-        model: Asset,
-        key: "Asset_ID",
-      },
+      allowNull: true,
     },
     Maintenance_Type: {
-      type: DataTypes.ENUM(
-        "Scheduled",
-        "Emergency",
-        "Repair",
-        "Upgrade",
-        "Inspection"
-      ),
+      type: DataTypes.ENUM('Scheduled', 'Emergency', 'Repair', 'Upgrade', 'Inspection'),
       allowNull: false,
     },
     Performed_By: {
-      type: DataTypes.ENUM("Internal IT", "Vendor"),
+      type: DataTypes.ENUM('Internal IT', 'Vendor'),
       allowNull: false,
     },
     Vendor_ID: {
       type: DataTypes.INTEGER,
       allowNull: true,
-      references: {
-        model: Vendor,
-        key: "Vendor_ID",
-      },
     },
     Maintenance_Date: {
-      type: DataTypes.STRING,
+      type: DataTypes.STRING(255),
       allowNull: false,
-      defaultValue: new Date().toLocaleString("vi-VN", {
+      defaultValue: new Date().toLocaleString("en-GB", {
         weekday: "long",
         day: "2-digit",
         month: "2-digit",
@@ -52,17 +34,23 @@ const Maintenance = sequelize.define(
       }),
     },
     Next_Scheduled_Date: {
-      type: DataTypes.STRING,
-      allowNull: true,
+      type: DataTypes.STRING(255),
+      allowNull: false,
+      defaultValue: new Date().toLocaleString("en-GB", {
+        weekday: "long",
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+      }),
     },
     Status: {
-      type: DataTypes.ENUM("Completed", "Pending", "In Progress"),
+      type: DataTypes.ENUM('Completed', 'Pending', 'In Progress'),
       allowNull: false,
     },
     Created_At: {
-      type: DataTypes.STRING,
+      type: DataTypes.STRING(255),
       allowNull: false,
-      defaultValue: new Date().toLocaleString("vi-VN", {
+      defaultValue: new Date().toLocaleString("en-GB", {
         weekday: "long",
         day: "2-digit",
         month: "2-digit",
@@ -70,19 +58,21 @@ const Maintenance = sequelize.define(
       }),
     },
     Updated_At: {
-      type: DataTypes.STRING,
+      type: DataTypes.STRING(255),
       allowNull: false,
-      defaultValue: new Date().toLocaleString("vi-VN", {
+      defaultValue: new Date().toLocaleString("en-GB", {
         weekday: "long",
         day: "2-digit",
         month: "2-digit",
         year: "numeric",
       }),
     },
-  },
-  {
-    timestamps: false,
-  }
-);
+  }, {
+    timestamps: false, // Disable automatic timestamps since we manage Created_At and Updated_At manually
+    tableName: 'Maintenances', // Explicitly set the table name
+    charset: 'utf8mb4', // Match the SQL table's charset
+    collate: 'utf8mb4_bin', // Match the SQL table's collation
+  });
 
-export default Maintenance;
+  return Maintenances;
+};

@@ -19,31 +19,25 @@ export const menu = [
     },
     {
       id: 2,
-      title: "MANAGE",
+      title: "ASSETS MANAGEMENT",
       listItems: [
         {
           id: 1,
-          title: "Users",
-          url: "/users",
-          icon: "user.svg",
+          title: "List",
+          url: "/products",
+          icon: "/list.svg",
         },
         {
           id: 2,
-          title: "Products",
-          url: "/products",
-          icon: "product.svg",
+          title: "Lifetime",
+          url: "/lifetime",
+          icon: "/time.svg",
         },
         {
           id: 3,
-          title: "Orders",
-          url: "/orders",
-          icon: "order.svg",
-        },
-        {
-          id: 4,
-          title: "Posts",
+          title: "Charts",
           url: "/posts",
-          icon: "post2.svg",
+          icon: "/chart.svg",
         },
       ],
     },
@@ -53,28 +47,28 @@ export const menu = [
       listItems: [
         {
           id: 1,
-          title: "Elements",
+          title: "Hardwares",
           url: "/",
           icon: "element.svg",
         },
         {
           id: 2,
-          title: "Notes",
+          title: "Softwares",
           url: "/",
           icon: "note.svg",
         },
         {
           id: 3,
-          title: "Forms",
+          title: "Licenses",
           url: "/",
           icon: "form.svg",
         },
-        {
-          id: 4,
-          title: "Calendar",
-          url: "/",
-          icon: "calendar.svg",
-        },
+        // {
+        //   id: 4,
+        //   title: "Calendar",
+        //   url: "/",
+        //   icon: "calendar.svg",
+        // },
       ],
     },
     {
@@ -83,13 +77,13 @@ export const menu = [
       listItems: [
         {
           id: 1,
-          title: "Settings",
+          title: "Warnings",
           url: "/",
           icon: "setting.svg",
         },
         {
           id: 2,
-          title: "Backups",
+          title: "Incidents & Maintenances",
           url: "/",
           icon: "backup.svg",
         },
@@ -97,17 +91,17 @@ export const menu = [
     },
     {
       id: 5,
-      title: "analytics",
+      title: "Configurations",
       listItems: [
         {
           id: 1,
-          title: "Charts",
+          title: "Generals",
           url: "/",
           icon: "chart.svg",
         },
         {
           id: 2,
-          title: "Logs",
+          title: "Warnings",
           url: "/",
           icon: "log.svg",
         },

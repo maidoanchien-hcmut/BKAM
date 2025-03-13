@@ -1,49 +1,33 @@
-const { DataTypes } = require("sequelize");
-import sequelize from "../config/db";
-const AssetType = require("./assetType");
-const Vendor = require("./vendor");
-const Location = require("./location");
+const { DataTypes } = require('sequelize');
 
-const Asset = sequelize.define(
-  "Asset",
-  {
+module.exports = (sequelize, DataTypes) => {
+  const Asset = sequelize.define('Asset', {
     Asset_ID: {
       type: DataTypes.INTEGER,
-      autoIncrement: true,
       primaryKey: true,
+      autoIncrement: true,
     },
     Asset_Name: {
-      type: DataTypes.STRING,
+      type: DataTypes.STRING(255),
       allowNull: false,
+      unique: true,
     },
     Asset_Type_ID: {
       type: DataTypes.INTEGER,
-      allowNull: false,
-      references: {
-        model: AssetType,
-        key: "Asset_Type_ID",
-      },
+      allowNull: true,
     },
     Vendor_ID: {
       type: DataTypes.INTEGER,
-      allowNull: false,
-      references: {
-        model: Vendor,
-        key: "Vendor_ID",
-      },
+      allowNull: true,
     },
     Location_ID: {
       type: DataTypes.INTEGER,
-      allowNull: false,
-      references: {
-        model: Location,
-        key: "Location_ID",
-      },
+      allowNull: true,
     },
     Purchase_Date: {
-      type: DataTypes.STRING,
+      type: DataTypes.STRING(255),
       allowNull: false,
-      defaultValue: new Date().toLocaleString("en-EN", {
+      defaultValue: new Date().toLocaleString("en-GB", {
         weekday: "long",
         day: "2-digit",
         month: "2-digit",
@@ -51,9 +35,9 @@ const Asset = sequelize.define(
       }),
     },
     Warranty_Expiration: {
-      type: DataTypes.STRING,
+      type: DataTypes.STRING(255),
       allowNull: false,
-      defaultValue: new Date().toLocaleString("en-EN", {
+      defaultValue: new Date().toLocaleString("en-GB", {
         weekday: "long",
         day: "2-digit",
         month: "2-digit",
@@ -61,20 +45,13 @@ const Asset = sequelize.define(
       }),
     },
     Status: {
-      type: DataTypes.ENUM(
-        "In Use",
-        "In Repair",
-        "Decommissioned",
-        "In Storage",
-        "Expired"
-      ),
+      type: DataTypes.ENUM('In Use', 'In Repair', 'Decommissioned', 'In Storage', 'Expired'),
       allowNull: false,
-      defaultValue: "In Use",
     },
     Created_At: {
-      type: DataTypes.STRING,
+      type: DataTypes.STRING(255),
       allowNull: false,
-      defaultValue: new Date().toLocaleString("en-EN", {
+      defaultValue: new Date().toLocaleString("en-GB", {
         weekday: "long",
         day: "2-digit",
         month: "2-digit",
@@ -82,19 +59,26 @@ const Asset = sequelize.define(
       }),
     },
     Updated_At: {
-      type: DataTypes.STRING,
+      type: DataTypes.STRING(255),
       allowNull: false,
-      defaultValue: new Date().toLocaleString("en-EN", {
+      defaultValue: new Date().toLocaleString("en-GB", {
         weekday: "long",
         day: "2-digit",
         month: "2-digit",
         year: "numeric",
       }),
     },
-  },
-  {
-    timestamps: false,
-  }
-);
+    isActive: {
+      type: DataTypes.BOOLEAN,
+      allowNull: false,
+      defaultValue: true,
+    },
+  }, {
+    timestamps: false, // Tắt tự động tạo createdAt/updatedAt kiểu DATE
+    tableName: 'Assets', // Chỉ định rõ tên bảng
+    charset: 'utf8mb4', // Mã hóa giống SQL
+    collate: 'utf8mb4_bin', // Collation giống SQL
+  });
 
-export default Asset;
+  return Asset;
+};

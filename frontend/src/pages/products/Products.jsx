@@ -1,23 +1,36 @@
 import DataTable from '../../components/dataTable/dataTable'
 import './products.scss'
+import { Link } from 'react-router'
 
 const columns = [
-  { field: 'id', headerName: 'ID', width: 90 },
+  { 
+    field: 'id',
+    headerName: 'ID',
+    width: 90, 
+    headerAlign:'center',
+    align:'center'
+  },
   {
     field: 'firstName',
     headerName: 'First name',
     width: 150,
+    headerAlign:'center',
+    align:'center'
   },
   {
     field: 'lastName',
     headerName: 'Last name',
     width: 150,
+    headerAlign:'center',
+    align: 'center'
   },
   {
     field: 'age',
     headerName: 'Age',
     type: 'number',
     width: 110,
+    headerAlign:'center',
+    align: 'center'
   },
   {
     field: 'fullName',
@@ -26,6 +39,8 @@ const columns = [
     sortable: false,
     width: 160,
     valueGetter: (value, row) => `${row.firstName || ''} ${row.lastName || ''}`,
+    headerAlign:'center',
+    align: 'center'
   },
 ];
 
@@ -46,7 +61,9 @@ const Products = () => {
     <div className="products">
       <div className="info">
         <h1>Products</h1>
-        <button>Add New Products</button>
+        <Link to='/add'>
+          <button>Add New Products</button>
+        </Link>
       </div>
       <DataTable columns={columns} rows={rows} slug="products"/>
     </div>

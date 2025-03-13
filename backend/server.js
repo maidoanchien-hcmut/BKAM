@@ -1,10 +1,12 @@
-import express from "express";
+const express = require("express");
+const bodyParser = require('body-parser');
 require("dotenv").config();
-import cors from "cors";
-import initRoutes from "./src/routes/index";
-import { syncDatabase } from "./src/models";
+const cors = require("cors");
+const syncDatabase = require("./src/models/index.js");
 
 const app = express();
+
+app.use(bodyParser.json());
 app.use(
   cors({
     origin: process.env.CLIENT_URL,
@@ -15,8 +17,11 @@ app.use(
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-initRoutes(app);
-syncDatabase();
+// syncDatabase();
+
+// You must comment (CTRL + /) all the routes below before syncing the database.
+const routesV1 = require('./src/routes/v1/index.js')
+app.use('/api/v1', routesV1);
 
 const port = process.env.PORT || 8888;
 const listener = app.listen(port, () => {

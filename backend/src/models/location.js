@@ -1,26 +1,24 @@
-const { DataTypes } = require("sequelize");
-import sequelize from "../config/db";
+const { DataTypes } = require('sequelize');
 
-const Location = sequelize.define(
-  "Location",
-  {
+module.exports = (sequelize, DataTypes) => {
+  const Locations = sequelize.define('Locations', {
     Location_ID: {
       type: DataTypes.INTEGER,
-      autoIncrement: true,
       primaryKey: true,
+      autoIncrement: true,
     },
     Location_Name: {
-      type: DataTypes.STRING,
+      type: DataTypes.STRING(255),
       allowNull: false,
     },
     Address: {
-      type: DataTypes.STRING,
+      type: DataTypes.STRING(255),
       allowNull: false,
     },
     Created_At: {
-      type: DataTypes.STRING,
+      type: DataTypes.STRING(255),
       allowNull: false,
-      defaultValue: new Date().toLocaleString("vi-VN", {
+      defaultValue: new Date().toLocaleString("en-GB", {
         weekday: "long",
         day: "2-digit",
         month: "2-digit",
@@ -28,19 +26,21 @@ const Location = sequelize.define(
       }),
     },
     Updated_At: {
-      type: DataTypes.STRING,
+      type: DataTypes.STRING(255),
       allowNull: false,
-      defaultValue: new Date().toLocaleString("vi-VN", {
+      defaultValue: new Date().toLocaleString("en-GB", {
         weekday: "long",
         day: "2-digit",
         month: "2-digit",
         year: "numeric",
       }),
     },
-  },
-  {
-    timestamps: false,
-  }
-);
+  }, {
+    timestamps: false, // Tắt tự động tạo createdAt/updatedAt kiểu DATE
+    tableName: 'Locations', // Chỉ định tên bảng
+    charset: 'utf8mb4', // Mã hóa giống SQL
+    collate: 'utf8mb4_bin', // Collation giống SQL
+  });
 
-export default Location;
+  return Locations;
+};

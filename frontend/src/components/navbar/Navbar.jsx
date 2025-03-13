@@ -9,9 +9,10 @@ const Navbar = () => {
       </div>
       <div className='icons'>
         <img src="/settings.svg" alt="" />
-        <div className='notification'>
+        {/* <div className='notification'>
           <img src="/notifications.svg" alt="" />
-        </div>
+        </div> */}
+        <img src="/notifications.svg" alt="" />
         <div className='user'>
           <img src="/vite.svg" alt="" />
           <div className='userNameAndRole'>
