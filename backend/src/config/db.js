@@ -1,6 +1,6 @@
 const { Sequelize } = require("sequelize");
 require("dotenv").config();
-
+const db = require('../models/index');
 // const sequelize = new Sequelize('test', '2A26yzM9J6WoUkA.root', 'eFcl1kh55xt7pPpP', {
 //     host: 'gateway01.ap-southeast-1.prod.aws.tidbcloud.com',
 //     port: 4000,
@@ -33,13 +33,21 @@ const sequelize = new Sequelize(
   }
 );
 
-// const connectDatabase = async () => {
-//     try {
-//         await sequelize.authenticate();
-//         console.log('Connection has been established successfully.');
-//     } catch (error) {
-//         console.error('Unable to connect to the database:', error);
-//     }
-// }
+let connectDatabase = async() => {
+  try {
+    await sequelize.authenticate();
+    console.log('Connected to database.');
+    await db.sequelize.sync({
+      // alter: true, // Alter the tables by adding new columns
+      // force:true, // Drop all tables and create new ones
+      logging: false // Disable logging
+    })
+      .then(()=>{ console.log('Database synchronized.')})
+      .catch(err => console.error('Error:', err));
+  } catch (error) {
+    console.error('Unable to connect to the database:', error);
+  }
+}
+module.exports = connectDatabase;
 
-export default sequelize;
+

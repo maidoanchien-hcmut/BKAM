@@ -1,31 +1,69 @@
-const { DataTypes } = require("sequelize");
-import sequelize from "../config/db";
+'use strict';
+const { Model, DataTypes } = require('sequelize');
 
-const User = sequelize.define(
-  "User",
-  {
-    id: {
+module.exports = (sequelize) => {
+  class User extends Model {
+    /**
+     * Helper method for defining associations.
+     * This method is not a part of Sequelize lifecycle.
+     * The `models/index` file will call this method automatically.
+     */
+    static associate(models) {
+      // define association here
+    }
+  }
+
+  User.init({
+    User_ID: {
       type: DataTypes.INTEGER,
-      autoIncrement: true,
       primaryKey: true,
+      autoIncrement: true,
     },
-    username: {
-      type: DataTypes.STRING,
+    Full_Name: {
+      type: DataTypes.STRING(255),
       allowNull: false,
     },
-    email: {
-      type: DataTypes.STRING,
+    Email: {
+      type: DataTypes.STRING(255),
       allowNull: false,
       unique: true,
     },
-    password: {
-      type: DataTypes.STRING,
-      allowNull: false,
+    Role_ID: {
+      type: DataTypes.INTEGER,
+      allowNull: true,
     },
-  },
-  {
-    timestamps: true, // Automatically add createdAt and updatedAt fields
-  }
-);
+    Department_ID: {
+      type: DataTypes.INTEGER,
+      allowNull: true,
+    },
+    Created_At: {
+      type: DataTypes.STRING(255),
+      allowNull: false,
+      defaultValue: new Date().toLocaleString("en-GB", {
+        weekday: "long",
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+      }),
+    },
+    Updated_At: {
+      type: DataTypes.STRING(255),
+      allowNull: false,
+      defaultValue: new Date().toLocaleString("en-GB", {
+        weekday: "long",
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+      }),
+    },
+  }, {
+    sequelize,
+    modelName: 'User',
+    tableName: 'Users',
+    timestamps: false,
+    charset: 'utf8mb4',
+    collate: 'utf8mb4_bin',
+  });
 
-export default User;
+  return User;
+};
