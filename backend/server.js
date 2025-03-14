@@ -1,5 +1,5 @@
 const express = require("express");
-const bodyParser = require('body-parser');
+const bodyParser = require("body-parser");
 require("dotenv").config();
 const cors = require("cors");
 const connectDatabase = require("./src/config/db");
@@ -17,6 +17,9 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 connectDatabase();
+
+const routes = require("./src/routes/v1");
+app.use("/api/v1", routes); // Use all routes with the base path `/api/v1`
 
 // You must comment (CTRL + /) all the routes below before syncing the database.
 // const routesV1 = require('./src/routes/v1/index.js')
