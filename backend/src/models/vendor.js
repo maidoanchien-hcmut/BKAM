@@ -1,54 +1,71 @@
-const { DataTypes } = require('sequelize');
+'use strict';
+const { Model, DataTypes } = require('sequelize');
 
-module.exports = (sequelize, DataTypes) => {
-  const Vendors = sequelize.define('Vendors', {
-    Vendor_ID: {
-      type: DataTypes.INTEGER,
-      primaryKey: true,
-      autoIncrement: true,
-    },
-    Vendor_Name: {
-      type: DataTypes.STRING(255),
-      allowNull: false,
-    },
-    Contact_Person: {
-      type: DataTypes.STRING(255),
-      allowNull: false,
-    },
-    Email: {
-      type: DataTypes.STRING(255),
-      allowNull: false,
-    },
-    Phone: {
-      type: DataTypes.STRING(20),
-      allowNull: false,
-    },
-    Location: {
-      type: DataTypes.STRING(255),
-      allowNull: false,
-    },
-    Created_At: {
-      type: DataTypes.DATE,
-      allowNull: false,
-    },
-    Created_By: {
-      type: DataTypes.INTEGER,
-      allowNull: true,
-    },
-    Last_Modified: {
-      type: DataTypes.DATE,
-      allowNull: false,
-    },
-    Last_Modified_By: {
-      type: DataTypes.INTEGER,
-      allowNull: true,
-    },
-  }, {
-    timestamps: false,
-    tableName: 'Vendors',
-    charset: 'utf8mb4',
-    collate: 'utf8mb4_bin',
-  });
+module.exports = (sequelize) => {
+  class Vendor extends Model {
+    /**
+     * Helper method for defining associations.
+     * This method is not a part of Sequelize lifecycle.
+     * The `models/index` file will call this method automatically.
+     */
+    static associate(models) {
+      // define association here
+    }
+  }
 
-  return Vendors;
+  Vendor.init(
+    {
+      Vendor_ID: {
+        type: DataTypes.INTEGER,
+        primaryKey: true,
+        autoIncrement: true,
+      },
+      Vendor_Name: {
+        type: DataTypes.STRING(255),
+        allowNull: false,
+      },
+      Contact_Person: {
+        type: DataTypes.STRING(255),
+        allowNull: false,
+      },
+      Email: {
+        type: DataTypes.STRING(255),
+        allowNull: false,
+      },
+      Phone: {
+        type: DataTypes.STRING(20),
+        allowNull: false,
+      },
+      Location: {
+        type: DataTypes.STRING(255),
+        allowNull: false,
+      },
+      Created_At: {
+        type: DataTypes.DATE,
+        allowNull: false,
+      },
+      Created_By: {
+        type: DataTypes.INTEGER,
+        allowNull: false,
+      },
+      Last_Modified: {
+        type: DataTypes.DATE,
+        allowNull: false,
+      },
+      Last_Modified_By: {
+        type: DataTypes.INTEGER,
+        allowNull: false,
+      },
+    },
+    {
+      sequelize,
+      modelName: 'Vendor',
+      tableName: 'Vendors',
+      timestamps: false,
+      charset: 'utf8mb4',
+      collate: 'utf8mb4_bin',
+    }
+  );
+
+  return Vendor;
 };

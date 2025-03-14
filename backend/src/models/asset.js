@@ -1,7 +1,32 @@
-const { DataTypes } = require('sequelize');
+'use strict';
+const { Model, DataTypes } = require('sequelize');
 
-module.exports = (sequelize, DataTypes) => {
-  const Asset = sequelize.define('Asset', {
+module.exports = (sequelize) => {
+  class Asset extends Model {
+    static associate(models) {
+      
+      this.belongsTo(models.Location, {
+        foreignKey: "Location_ID",
+        onDelete: "SET NULL",
+        onUpdate: "CASCADE",
+      });
+      
+      this.belongsTo(models.AssetType, {
+        foreignKey: "Asset_Type_ID",
+        onDelete: "SET NULL",
+        onUpdate: "CASCADE",
+      });
+    
+      this.belongsTo(models.Vendor, {
+        foreignKey: "Vendor_ID",
+        onDelete: "SET NULL",
+        onUpdate: "CASCADE",
+      });
+
+    }
+  }
+
+  Asset.init({
     Asset_ID: {
       type: DataTypes.INTEGER,
       primaryKey: true,
@@ -10,6 +35,7 @@ module.exports = (sequelize, DataTypes) => {
     Asset_Name: {
       type: DataTypes.STRING(255),
       allowNull: false,
+      unique: true,
     },
     Asset_Type_ID: {
       type: DataTypes.INTEGER,
@@ -41,7 +67,7 @@ module.exports = (sequelize, DataTypes) => {
     },
     Created_By: {
       type: DataTypes.INTEGER,
-      allowNull: true,
+      allowNull: false,
     },
     Last_Modified: {
       type: DataTypes.DATE,
@@ -49,7 +75,7 @@ module.exports = (sequelize, DataTypes) => {
     },
     Last_Modified_By: {
       type: DataTypes.INTEGER,
-      allowNull: true,
+      allowNull: false,
     },
     isActive: {
       type: DataTypes.BOOLEAN,
@@ -57,8 +83,10 @@ module.exports = (sequelize, DataTypes) => {
       defaultValue: true,
     },
   }, {
+    sequelize,
+    modelName: 'Asset',
+    tableName: 'Assets',
     timestamps: false, // Tắt tự động tạo createdAt/updatedAt kiểu DATE
-    tableName: 'Assets', // Chỉ định rõ tên bảng
     charset: 'utf8mb4', // Mã hóa giống SQL
     collate: 'utf8mb4_bin', // Collation giống SQL
   });

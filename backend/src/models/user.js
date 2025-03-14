@@ -1,7 +1,19 @@
-const { DataTypes } = require('sequelize');
+'use strict';
+const { Model, DataTypes } = require('sequelize');
 
-module.exports = (sequelize, DataTypes) => {
-  const Users = sequelize.define('Users', {
+module.exports = (sequelize) => {
+  class User extends Model {
+    /**
+     * Helper method for defining associations.
+     * This method is not a part of Sequelize lifecycle.
+     * The `models/index` file will call this method automatically.
+     */
+    static associate(models) {
+      // define association here
+    }
+  }
+
+  User.init({
     User_ID: {
       type: DataTypes.INTEGER,
       primaryKey: true,
@@ -14,6 +26,7 @@ module.exports = (sequelize, DataTypes) => {
     Email: {
       type: DataTypes.STRING(255),
       allowNull: false,
+      unique: true,
     },
     Role_ID: {
       type: DataTypes.INTEGER,
@@ -29,7 +42,7 @@ module.exports = (sequelize, DataTypes) => {
     },
     Created_By: {
       type: DataTypes.INTEGER,
-      allowNull: true,
+      allowNull: false,
     },
     Last_Modified: {
       type: DataTypes.DATE,
@@ -37,14 +50,16 @@ module.exports = (sequelize, DataTypes) => {
     },
     Last_Modified_By: {
       type: DataTypes.INTEGER,
-      allowNull: true,
+      allowNull: false,
     },
   }, {
-    timestamps: false,
+    sequelize,
+    modelName: 'User',
     tableName: 'Users',
+    timestamps: false,
     charset: 'utf8mb4',
     collate: 'utf8mb4_bin',
   });
 
-  return Users;
+  return User;
 };
