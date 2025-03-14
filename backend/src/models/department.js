@@ -1,7 +1,10 @@
-const { DataTypes } = require('sequelize');
+'use strict';
+const { Model, DataTypes } = require('sequelize');
 
-module.exports = (sequelize, DataTypes) => {
-  const Departments = sequelize.define('Departments', {
+module.exports = (sequelize) => {
+  class Department extends Model {}
+
+  Department.init({
     Department_ID: {
       type: DataTypes.INTEGER,
       primaryKey: true,
@@ -24,23 +27,25 @@ module.exports = (sequelize, DataTypes) => {
       allowNull: false,
     },
     Created_By: {
-      type: DataTypes.INTEGER,
-      allowNull: true,
+      type: DataTypes.STRING(255),
+      allowNull: false,
     },
     Last_Modified: {
       type: DataTypes.DATE,
       allowNull: false,
     },
     Last_Modified_By: {
-      type: DataTypes.INTEGER,
-      allowNull: true,
+      type: DataTypes.STRING(255),
+      allowNull: false,
     },
   }, {
-    timestamps: false, // Tắt tự động tạo createdAt/updatedAt kiểu DATE
-    tableName: 'Departments', // Chỉ định tên bảng
-    charset: 'utf8mb4', // Mã hóa giống SQL
-    collate: 'utf8mb4_bin', // Collation giống SQL
+    sequelize,
+    modelName: 'Department',
+    tableName: 'Department',
+    timestamps: false,
+    charset: 'utf8mb4',
+    collate: 'utf8mb4_bin',
   });
 
-  return Departments;
+  return Department;
 };

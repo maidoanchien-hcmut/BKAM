@@ -32,7 +32,7 @@ module.exports = (sequelize) => {
       allowNull: false,
     },
     Created_By: {
-      type: DataTypes.INTEGER,
+      type: DataTypes.STRING(255),
       allowNull: false,
     },
     Last_Modified: {
@@ -40,13 +40,13 @@ module.exports = (sequelize) => {
       allowNull: false,
     },
     Last_Modified_By: {
-      type: DataTypes.INTEGER,
+      type: DataTypes.STRING(255),
       allowNull: false,
     },
   }, {
     sequelize,
     modelName: 'Location',
-    tableName: 'Locations',
+    tableName: 'Location',
     timestamps: false, // Tắt tự động tạo createdAt/updatedAt kiểu DATE
     charset: 'utf8mb4', // Mã hóa giống SQL
     collate: 'utf8mb4_bin', // Collation giống SQL

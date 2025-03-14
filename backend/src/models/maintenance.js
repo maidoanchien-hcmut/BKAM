@@ -2,7 +2,7 @@
 const { Model, DataTypes } = require('sequelize');
 
 module.exports = (sequelize) => {
-  class Maintenances extends Model {
+  class Maintenance extends Model {
     /**
      * Helper method for defining associations.
      * This method is not a part of Sequelize lifecycle.
@@ -23,7 +23,7 @@ module.exports = (sequelize) => {
     }
   }
 
-  Maintenances.init({
+  Maintenance.init({
     Maintenance_ID: {
       type: DataTypes.INTEGER,
       primaryKey: true,
@@ -62,7 +62,7 @@ module.exports = (sequelize) => {
       allowNull: false,
     },
     Created_By: {
-      type: DataTypes.INTEGER,
+      type: DataTypes.STRING(255),
       allowNull: false,
     },
     Last_Modified: {
@@ -70,17 +70,17 @@ module.exports = (sequelize) => {
       allowNull: false,
     },
     Last_Modified_By: {
-      type: DataTypes.INTEGER,
+      type: DataTypes.STRING(255),
       allowNull: false,
     },
   }, {
     sequelize,
-    modelName: 'Maintenances',
-    tableName: 'Maintenances',
+    modelName: 'Maintenance',
+    tableName: 'Maintenance',
     timestamps: false,
     charset: 'utf8mb4',
     collate: 'utf8mb4_bin',
   });
 
-  return Maintenances;
+  return Maintenance;
 };

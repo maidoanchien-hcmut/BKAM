@@ -1,7 +1,10 @@
-const { DataTypes } = require('sequelize');
+'use strict';
+const { Model, DataTypes } = require('sequelize');
 
-module.exports = (sequelize, DataTypes) => {
-  const Roles = sequelize.define('Roles', {
+module.exports = (sequelize) => {
+  class Role extends Model {}
+
+  Role.init({
     Role_ID: {
       type: DataTypes.INTEGER,
       primaryKey: true,
@@ -20,23 +23,25 @@ module.exports = (sequelize, DataTypes) => {
       allowNull: false,
     },
     Created_By: {
-      type: DataTypes.INTEGER,
-      allowNull: true,
+      type: DataTypes.STRING(255),
+      allowNull: false,
     },
     Last_Modified: {
       type: DataTypes.DATE,
       allowNull: false,
     },
     Last_Modified_By: {
-      type: DataTypes.INTEGER,
-      allowNull: true,
+      type: DataTypes.STRING(255),
+      allowNull: false,
     },
   }, {
+    sequelize,
+    modelName: 'Role',
+    tableName: 'Role',
     timestamps: false,
-    tableName: 'Roles',
     charset: 'utf8mb4',
     collate: 'utf8mb4_bin',
   });
 
-  return Roles;
+  return Role;
 };

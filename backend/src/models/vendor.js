@@ -45,7 +45,7 @@ module.exports = (sequelize) => {
         allowNull: false,
       },
       Created_By: {
-        type: DataTypes.INTEGER,
+        type: DataTypes.STRING(255),
         allowNull: false,
       },
       Last_Modified: {
@@ -53,14 +53,14 @@ module.exports = (sequelize) => {
         allowNull: false,
       },
       Last_Modified_By: {
-        type: DataTypes.INTEGER,
+        type: DataTypes.STRING(255),
         allowNull: false,
       },
     },
     {
       sequelize,
       modelName: 'Vendor',
-      tableName: 'Vendors',
+      tableName: 'Vendor',
       timestamps: false,
       charset: 'utf8mb4',
       collate: 'utf8mb4_bin',

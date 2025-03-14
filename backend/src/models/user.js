@@ -10,6 +10,16 @@ module.exports = (sequelize) => {
      */
     static associate(models) {
       // define association here
+      this.belongsTo(models.Role, {
+        foreignKey: 'Role_ID',
+        onDelete: 'SET NULL',
+        onUpdate: 'CASCADE',
+      });
+      this.belongsTo(models.Department, {
+        foreignKey: 'Department_ID',
+        onDelete: 'SET NULL',
+        onUpdate: 'CASCADE',
+      });
     }
   }
 
@@ -41,7 +51,7 @@ module.exports = (sequelize) => {
       allowNull: false,
     },
     Created_By: {
-      type: DataTypes.INTEGER,
+      type: DataTypes.STRING(255),
       allowNull: false,
     },
     Last_Modified: {
@@ -49,13 +59,13 @@ module.exports = (sequelize) => {
       allowNull: false,
     },
     Last_Modified_By: {
-      type: DataTypes.INTEGER,
+      type: DataTypes.STRING(255),
       allowNull: false,
     },
   }, {
     sequelize,
     modelName: 'User',
-    tableName: 'Users',
+    tableName: 'User',
     timestamps: false,
     charset: 'utf8mb4',
     collate: 'utf8mb4_bin',

@@ -1,18 +1,6 @@
 const { Sequelize } = require("sequelize");
 require("dotenv").config();
-<<<<<<< HEAD
-=======
 const db = require('../models/index');
-// const sequelize = new Sequelize('test', '2A26yzM9J6WoUkA.root', 'eFcl1kh55xt7pPpP', {
-//     host: 'gateway01.ap-southeast-1.prod.aws.tidbcloud.com',
-//     port: 4000,
-//     dialect: 'mysql',
-//     dialectOptions: {
-//         ssl: { rejectUnauthorized: true }, // Bật SSL
-//     },
-//     logging: false, // Tắt log SQL để terminal không bị rối
-// });
->>>>>>> Khoa
 
 const requiredEnv = ["DB_HOST", "DB_USER", "DB_PASSWORD", "DB_NAME", "DB_PORT"];
 requiredEnv.forEach((key) => {
@@ -36,9 +24,6 @@ const sequelize = new Sequelize(
   }
 );
 
-<<<<<<< HEAD
-module.exports = sequelize;
-=======
 let connectDatabase = async() => {
   try {
     await sequelize.authenticate();
@@ -57,4 +42,3 @@ let connectDatabase = async() => {
 module.exports = connectDatabase;
 
 
->>>>>>> Khoa
