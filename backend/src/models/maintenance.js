@@ -24,48 +24,32 @@ module.exports = (sequelize, DataTypes) => {
       allowNull: true,
     },
     Maintenance_Date: {
-      type: DataTypes.STRING(255),
+      type: DataTypes.DATE,
       allowNull: false,
-      defaultValue: new Date().toLocaleString("en-GB", {
-        weekday: "long",
-        day: "2-digit",
-        month: "2-digit",
-        year: "numeric",
-      }),
     },
     Next_Scheduled_Date: {
-      type: DataTypes.STRING(255),
+      type: DataTypes.DATE,
       allowNull: false,
-      defaultValue: new Date().toLocaleString("en-GB", {
-        weekday: "long",
-        day: "2-digit",
-        month: "2-digit",
-        year: "numeric",
-      }),
     },
     Status: {
       type: DataTypes.ENUM('Completed', 'Pending', 'In Progress'),
       allowNull: false,
     },
     Created_At: {
-      type: DataTypes.STRING(255),
+      type: DataTypes.DATE,
       allowNull: false,
-      defaultValue: new Date().toLocaleString("en-GB", {
-        weekday: "long",
-        day: "2-digit",
-        month: "2-digit",
-        year: "numeric",
-      }),
     },
-    Updated_At: {
-      type: DataTypes.STRING(255),
+    Created_By: {
+      type: DataTypes.INTEGER,
+      allowNull: true,
+    },
+    Last_Modified: {
+      type: DataTypes.DATE,
       allowNull: false,
-      defaultValue: new Date().toLocaleString("en-GB", {
-        weekday: "long",
-        day: "2-digit",
-        month: "2-digit",
-        year: "numeric",
-      }),
+    },
+    Last_Modified_By: {
+      type: DataTypes.INTEGER,
+      allowNull: true,
     },
   }, {
     timestamps: false, // Disable automatic timestamps since we manage Created_At and Updated_At manually

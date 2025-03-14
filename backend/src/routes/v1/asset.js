@@ -10,7 +10,7 @@ router.get('/', getAssets)
 router.post('/', createAsset)
 // Thêm nhiều tài sản (dùng cho việc import dữ liệu)
 router.post('/many', createManyAssets)
-// Xem chi tiết thông tin tài sản
+// Xem chi tiết thông tin của một tài sản nhất định
 router.get('/:assetId', getAssetInfo)
 // Cập nhật thông tin tài sản (chỉ cập nhật thông tin, không cập nhật trạng thái)
 router.put('/:assetId', updateAssetInfo)

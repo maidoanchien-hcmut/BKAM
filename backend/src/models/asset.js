@@ -10,7 +10,6 @@ module.exports = (sequelize, DataTypes) => {
     Asset_Name: {
       type: DataTypes.STRING(255),
       allowNull: false,
-      unique: true,
     },
     Asset_Type_ID: {
       type: DataTypes.INTEGER,
@@ -25,48 +24,32 @@ module.exports = (sequelize, DataTypes) => {
       allowNull: true,
     },
     Purchase_Date: {
-      type: DataTypes.STRING(255),
+      type: DataTypes.DATE,
       allowNull: false,
-      defaultValue: new Date().toLocaleString("en-GB", {
-        weekday: "long",
-        day: "2-digit",
-        month: "2-digit",
-        year: "numeric",
-      }),
     },
     Warranty_Expiration: {
-      type: DataTypes.STRING(255),
+      type: DataTypes.DATE,
       allowNull: false,
-      defaultValue: new Date().toLocaleString("en-GB", {
-        weekday: "long",
-        day: "2-digit",
-        month: "2-digit",
-        year: "numeric",
-      }),
     },
     Status: {
       type: DataTypes.ENUM('In Use', 'In Repair', 'Decommissioned', 'In Storage', 'Expired'),
       allowNull: false,
     },
     Created_At: {
-      type: DataTypes.STRING(255),
+      type: DataTypes.DATE,
       allowNull: false,
-      defaultValue: new Date().toLocaleString("en-GB", {
-        weekday: "long",
-        day: "2-digit",
-        month: "2-digit",
-        year: "numeric",
-      }),
     },
-    Updated_At: {
-      type: DataTypes.STRING(255),
+    Created_By: {
+      type: DataTypes.INTEGER,
+      allowNull: true,
+    },
+    Last_Modified: {
+      type: DataTypes.DATE,
       allowNull: false,
-      defaultValue: new Date().toLocaleString("en-GB", {
-        weekday: "long",
-        day: "2-digit",
-        month: "2-digit",
-        year: "numeric",
-      }),
+    },
+    Last_Modified_By: {
+      type: DataTypes.INTEGER,
+      allowNull: true,
     },
     isActive: {
       type: DataTypes.BOOLEAN,
