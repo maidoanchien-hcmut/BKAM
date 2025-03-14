@@ -1,7 +1,29 @@
-const { DataTypes } = require('sequelize');
+'use strict';
+const { Model, DataTypes } = require('sequelize');
 
-module.exports = (sequelize, DataTypes) => {
-  const Maintenances = sequelize.define('Maintenances', {
+module.exports = (sequelize) => {
+  class Maintenance extends Model {
+    /**
+     * Helper method for defining associations.
+     * This method is not a part of Sequelize lifecycle.
+     * The models/index file will call this method automatically.
+     */
+    static associate(models) {
+      // define association here
+      this.belongsTo(models.Asset, {
+        foreignKey: 'Asset_ID',
+        onDelete: 'SET NULL',
+        onUpdate: 'CASCADE',
+      });
+      this.belongsTo(models.Vendor, {
+        foreignKey: 'Vendor_ID',
+        onDelete: 'SET NULL',
+        onUpdate: 'CASCADE',
+      });
+    }
+  }
+
+  Maintenance.init({
     Maintenance_ID: {
       type: DataTypes.INTEGER,
       primaryKey: true,
@@ -40,23 +62,25 @@ module.exports = (sequelize, DataTypes) => {
       allowNull: false,
     },
     Created_By: {
-      type: DataTypes.INTEGER,
-      allowNull: true,
+      type: DataTypes.STRING(255),
+      allowNull: false,
     },
     Last_Modified: {
       type: DataTypes.DATE,
       allowNull: false,
     },
     Last_Modified_By: {
-      type: DataTypes.INTEGER,
-      allowNull: true,
+      type: DataTypes.STRING(255),
+      allowNull: false,
     },
   }, {
-    timestamps: false, // Disable automatic timestamps since we manage Created_At and Updated_At manually
-    tableName: 'Maintenances', // Explicitly set the table name
-    charset: 'utf8mb4', // Match the SQL table's charset
-    collate: 'utf8mb4_bin', // Match the SQL table's collation
+    sequelize,
+    modelName: 'Maintenance',
+    tableName: 'Maintenance',
+    timestamps: false,
+    charset: 'utf8mb4',
+    collate: 'utf8mb4_bin',
   });
 
-  return Maintenances;
+  return Maintenance;
 };

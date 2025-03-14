@@ -1,7 +1,18 @@
-const { DataTypes } = require('sequelize');
+'use strict';
+const { Model, DataTypes } = require('sequelize');
 
-module.exports = (sequelize, DataTypes) => {
-  const Software = sequelize.define('Software', {
+module.exports = (sequelize) => {
+  class Software extends Model {
+    static associate(models) {
+      this.belongsTo(models.Asset, {
+        foreignKey: "Asset_ID",
+        onDelete: "SET NULL",
+        onUpdate: "CASCADE",
+      });
+    }
+  }
+
+  Software.init({
     Software_ID: {
       type: DataTypes.INTEGER,
       primaryKey: true,
@@ -28,7 +39,7 @@ module.exports = (sequelize, DataTypes) => {
       allowNull: false,
     },
     Expiration_Date: {
-      type: DataTypes.STRING(255),
+      type: DataTypes.DATE,
       allowNull: false,
     },
     Status: {
@@ -40,22 +51,24 @@ module.exports = (sequelize, DataTypes) => {
       allowNull: false,
     },
     Created_By: {
-      type: DataTypes.INTEGER,
-      allowNull: true,
+      type: DataTypes.STRING(255),
+      allowNull: false,
     },
     Last_Modified: {
       type: DataTypes.DATE,
       allowNull: false,
     },
     Last_Modified_By: {
-      type: DataTypes.INTEGER,
-      allowNull: true,
+      type: DataTypes.STRING(255),
+      allowNull: false,
     },
   }, {
-    timestamps: false, // Disable automatic timestamp fields
-    tableName: 'Software', // Specify the exact table name
-    charset: 'utf8mb4', // Match SQL charset
-    collate: 'utf8mb4_bin', // Match SQL collation
+    sequelize,
+    modelName: 'Software',
+    tableName: 'Software',
+    timestamps: false,
+    charset: 'utf8mb4',
+    collate: 'utf8mb4_bin',
   });
 
   return Software;

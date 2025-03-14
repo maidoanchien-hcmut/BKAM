@@ -1,7 +1,14 @@
-const { DataTypes } = require('sequelize');
+'use strict';
+const { Model, DataTypes } = require('sequelize');
 
-module.exports = (sequelize, DataTypes) => {
-  const AssetTypes = sequelize.define('AssetTypes', {
+module.exports = (sequelize) => {
+  class AssetType extends Model {
+    static associate(models) {
+      // Define one-to-many relationship with Asset
+    }
+  }
+
+  AssetType.init({
     Asset_Type_ID: {
       type: DataTypes.INTEGER,
       primaryKey: true,
@@ -20,23 +27,25 @@ module.exports = (sequelize, DataTypes) => {
       allowNull: false,
     },
     Created_By: {
-      type: DataTypes.INTEGER,
-      allowNull: true,
+      type: DataTypes.STRING(255),
+      allowNull: false,
     },
     Last_Modified: {
       type: DataTypes.DATE,
       allowNull: false,
     },
     Last_Modified_By: {
-      type: DataTypes.INTEGER,
-      allowNull: true,
+      type: DataTypes.STRING(255),
+      allowNull: false,
     },
   }, {
-    timestamps: false, // Tắt tự động tạo createdAt/updatedAt kiểu DATE
-    tableName: 'AssetTypes', // Chỉ định tên bảng
-    charset: 'utf8mb4', // Mã hóa giống SQL
-    collate: 'utf8mb4_bin', // Collation giống SQL
+    sequelize,
+    modelName: 'AssetType',
+    tableName: 'AssetType',
+    timestamps: false,
+    charset: 'utf8mb4',
+    collate: 'utf8mb4_bin',
   });
 
-  return AssetTypes;
+  return AssetType;
 };
