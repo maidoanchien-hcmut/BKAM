@@ -9,7 +9,6 @@ db.asset = require('./asset')(sequelize, Sequelize);
 db.assetType = require('./assetType')(sequelize, Sequelize);
 db.department = require('./department')(sequelize, Sequelize);
 db.location = require('./location')(sequelize, Sequelize);
-db.logInformation = require('./logInformation')(sequelize, Sequelize);
 db.maintenance = require('./maintenance')(sequelize, Sequelize);
 db.role = require('./role')(sequelize, Sequelize);
 db.software = require('./software')(sequelize, Sequelize);
@@ -30,18 +29,6 @@ db.asset.belongsTo(db.location, {
 });
 db.asset.belongsTo(db.vendor, { 
   foreignKey: 'Vendor_ID',
-  onDelete: 'SET NULL',
-  onUpdate: 'CASCADE',
-});
-
-//logInformation.js
-db.logInformation.belongsTo(db.user, { 
-  foreignKey: 'User_ID',
-  onDelete: 'SET NULL',
-  onUpdate: 'CASCADE',
-});
-db.logInformation.belongsTo(db.asset, {
-  foreignKey: 'Asset_ID',
   onDelete: 'SET NULL',
   onUpdate: 'CASCADE',
 });
