@@ -4,7 +4,6 @@ const Vendor = db.Vendor;
 
 // Create a new vendor
 exports.createVendor = async (req, res) => {
-  console.log("hello");
   try {
     const { Vendor_Name, Contact_Person, Email, Phone, Location, Created_By } =
       req.body;

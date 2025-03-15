@@ -1,21 +1,30 @@
 const express = require("express");
-const vendorController = require("../../controllers/vendorController");
+const { ensureAuthenticated } = require("../../middlewares/authMiddleware");
+const {
+  createVendor,
+  createVendors,
+  getAllVendors,
+  getVendors,
+  getVendorById,
+  updateVendor,
+  deleteVendor,
+} = require("../../controllers/vendorController");
 
 const router = express.Router();
 
 // Create a new vendor
-router.post("/", vendorController.createVendor);
+router.post("/", ensureAuthenticated, createVendor);
 // Create multiple vendors
-router.post("/bulk", vendorController.createVendors);
+router.post("/bulk", ensureAuthenticated, createVendors);
 // Get all vendors
-router.get("/", vendorController.getAllVendors);
+router.get("/all", ensureAuthenticated, getAllVendors);
 // Get all vendors with pagination, sorting, and search
-router.get("/paginate", vendorController.getVendors);
+router.get("/", ensureAuthenticated, getVendors);
 // Get a single vendor by ID
-router.get("/:id", vendorController.getVendorById);
+router.get("/:id", ensureAuthenticated, getVendorById);
 // Update a vendor
-router.put("/:id", vendorController.updateVendor);
+router.put("/:id", ensureAuthenticated, updateVendor);
 // Delete a vendor
-router.delete("/:id", vendorController.deleteVendor);
+router.delete("/:id", ensureAuthenticated, deleteVendor);
 
 module.exports = router;

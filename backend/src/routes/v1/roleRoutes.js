@@ -1,21 +1,30 @@
 const express = require("express");
-const roleController = require("../../controllers/roleController");
+const { ensureAuthenticated } = require("../../middlewares/authMiddleware");
+const {
+  createRole,
+  createRoles,
+  getAllRoles,
+  getRoles,
+  getRoleById,
+  updateRole,
+  deleteRole,
+} = require("../../controllers/roleController");
 
 const router = express.Router();
 
 // Create a new role
-router.post("/", roleController.createRole);
+router.post("/", ensureAuthenticated, createRole);
 // Create multiple roles
-router.post("/bulk", roleController.createRoles);
+router.post("/bulk", ensureAuthenticated, createRoles);
 // Get all roles
-router.get("/", roleController.getAllRoles);
+router.get("/all", ensureAuthenticated, getAllRoles);
 // Get all roles with pagination, sorting, and search
-router.get("/paginate", roleController.getRoles);
+router.get("/", ensureAuthenticated, getRoles);
 // Get a single role by ID
-router.get("/:id", roleController.getRoleById);
+router.get("/:id", ensureAuthenticated, getRoleById);
 // Update a role
-router.put("/:id", roleController.updateRole);
+router.put("/:id", ensureAuthenticated, updateRole);
 // Delete a role
-router.delete("/:id", roleController.deleteRole);
+router.delete("/:id", ensureAuthenticated, deleteRole);
 
 module.exports = router;
