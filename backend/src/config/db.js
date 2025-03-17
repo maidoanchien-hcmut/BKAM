@@ -1,6 +1,6 @@
 const { Sequelize } = require("sequelize");
 require("dotenv").config();
-const db = require('../models/index');
+const db = require("../models/index");
 
 const requiredEnv = ["DB_HOST", "DB_USER", "DB_PASSWORD", "DB_NAME", "DB_PORT"];
 requiredEnv.forEach((key) => {
@@ -20,25 +20,26 @@ const sequelize = new Sequelize(
     dialectOptions: {
       ssl: { rejectUnauthorized: true },
     },
-    logging: false, 
+    logging: false,
   }
 );
 
-let connectDatabase = async() => {
+let connectDatabase = async () => {
   try {
     await sequelize.authenticate();
-    console.log('Connected to database.');
-    await db.sequelize.sync({
-      // alter: true, // Alter the tables by adding new columns
-      // force:true, // Drop all tables and create new ones
-      logging: false // Disable logging
-    })
-      .then(()=>{ console.log('Database synchronized.')})
-      .catch(err => console.error('Error:', err));
+    console.log("Connected to database.");
+    await db.sequelize
+      .sync({
+        // alter: true, // Alter the tables by adding new columns
+        // force: true, // Drop all tables and create new ones
+        logging: false, // Disable logging
+      })
+      .then(() => {
+        console.log("Database synchronized.");
+      })
+      .catch((err) => console.error("Error:", err));
   } catch (error) {
-    console.error('Unable to connect to the database:', error);
+    console.error("Unable to connect to the database:", error);
   }
-}
+};
 module.exports = connectDatabase;
-
-

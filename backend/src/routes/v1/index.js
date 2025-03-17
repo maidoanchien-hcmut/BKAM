@@ -3,15 +3,29 @@ const express = require("express");
 const router = express.Router();
 
 // Import các route
-const Asset = require("./asset");
-const AssetType = require("./assetType");
-const Location = require("./location");
-const Vendor = require("./vendor");
+const roleRoutes = require("./roleRoutes");
+const vendorRoutes = require("./vendorRoutes");
+const locationRoutes = require("./locationRoutes");
+const assetTypeRoutes = require("./assetTypeRoutes");
+const assetRoutes = require("./assetRoutes");
+const departmentRoutes = require("./departmentRoutes");
+const softwareRoutes = require("./softwareRoutes");
+const maintenanceRoutes = require("./maintenanceRoutes");
+const softwareStatusRoutes = require("./softwareStatusRoutes");
+const userRoutes = require("./userRoutes");
+const authRoutes = require("./authRoutes");
 
 // Sử dụng route
-router.use("/asset", Asset);
-router.use("/asset-type", AssetType);
-router.use("/location", Location);
-router.use("/vendor", Vendor);
+router.use("/role", roleRoutes);
+router.use("/vendor", vendorRoutes);
+router.use("/location", locationRoutes);
+router.use("/asset-type", assetTypeRoutes);
+router.use("/asset", assetRoutes);
+router.use("/department", departmentRoutes);
+router.use("/software", softwareRoutes);
+router.use("/maintenance", maintenanceRoutes);
+router.use("/software-status", softwareStatusRoutes);
+router.use("/user", userRoutes);
+router.use("/auth", authRoutes);
 
 module.exports = router;

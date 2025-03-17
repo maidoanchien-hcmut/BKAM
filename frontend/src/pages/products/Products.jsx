@@ -1,73 +1,145 @@
 import DataTable from '../../components/dataTable/dataTable'
 import './products.scss'
 import { Link } from 'react-router'
+import { useEffect, useState } from 'react';
+import axios from 'axios';
 
 const columns = [
-  { 
+  {
     field: 'id',
     headerName: 'ID',
-    width: 90, 
-    headerAlign:'center',
-    align:'center'
+    width: 50,
+    headerAlign: 'center',
+    align: 'center',
   },
   {
-    field: 'firstName',
-    headerName: 'First name',
-    width: 150,
-    headerAlign:'center',
-    align:'center'
+    field: 'Asset_Name',
+    headerName: 'Asset Name',
+    width: 400,
+    headerAlign: 'center',
+    align: 'center',
   },
+  // {
+  //   field: 'AssetType',
+  //   headerName: 'Asset Type',
+  //   width: 120,
+  //   headerAlign: 'center',
+  //   align: 'center',
+  //   valueGetter: (value, row) => row.AssetType?.Asset_Type_Name || 'N/A',
+  // },
+  // {
+  //   field: 'Vendor',
+  //   headerName: 'Vendor',
+  //   width: 150,
+  //   headerAlign: 'center',
+  //   align: 'center',
+  //   valueGetter: (value, row) => row.Vendor?.Vendor_Name || 'N/A',
+  // },
+  // {
+  //   field: 'Location',
+  //   headerName: 'Location',
+  //   width: 150,
+  //   headerAlign: 'center',
+  //   align: 'center',
+  //   valueGetter: (value, row) => row.Location?.Location_Name || 'N/A',
+  // },
+  // {
+  //   field: 'Purchase_Date',
+  //   headerName: 'Purchase Date',
+  //   width: 120,
+  //   headerAlign: 'center',
+  //   align: 'center',
+  // },
+  // {
+  //   field: 'Warranty_Expiration',
+  //   headerName: 'Warranty Expiration',
+  //   width: 140,
+  //   headerAlign: 'center',
+  //   align: 'center',
+  // },
   {
-    field: 'lastName',
-    headerName: 'Last name',
-    width: 150,
-    headerAlign:'center',
-    align: 'center'
+    field: 'Status',
+    headerName: 'Status',
+    width: 400,
+    headerAlign: 'center',
+    align: 'center',
   },
-  {
-    field: 'age',
-    headerName: 'Age',
-    type: 'number',
-    width: 110,
-    headerAlign:'center',
-    align: 'center'
-  },
-  {
-    field: 'fullName',
-    headerName: 'Full name',
-    description: 'This column has a value getter and is not sortable.',
-    sortable: false,
-    width: 160,
-    valueGetter: (value, row) => `${row.firstName || ''} ${row.lastName || ''}`,
-    headerAlign:'center',
-    align: 'center'
-  },
-];
-
-const rows = [
-  { id: 1, lastName: 'Snow', firstName: 'Jon', age: 14 },
-  { id: 2, lastName: 'Lannister', firstName: 'Cersei', age: 31 },
-  { id: 3, lastName: 'Lannister', firstName: 'Jaime', age: 31 },
-  { id: 4, lastName: 'Stark', firstName: 'Arya', age: 11 },
-  { id: 5, lastName: 'Targaryen', firstName: 'Daenerys', age: null },
-  { id: 6, lastName: 'Melisandre', firstName: null, age: 150 },
-  { id: 7, lastName: 'Clifford', firstName: 'Ferrara', age: 44 },
-  { id: 8, lastName: 'Frances', firstName: 'Rossini', age: 36 },
-  { id: 9, lastName: 'Roxie', firstName: 'Harvey', age: 65 },
 ];
 
 const Products = () => {
+  const [rows, setRows] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  
+
+  useEffect(() => {
+    const fetchAssets = async () => {
+      setLoading(true);
+      setError(null);
+      try {
+        const response = await axios.get('api/v1/asset/all');
+        console.log(response.data); // Log to inspect the response
+        const data = response.data.data || response.data || [];
+        const transformedRows = data.map((row) => ({
+          ...row,
+          id: row.Asset_ID, // Add id field mapped from Asset_ID
+        }));
+        setRows(transformedRows);
+      } catch (err) {
+        console.error('Error fetching assets:', err);
+        setError('Failed to load assets. Please try again later.');
+      } finally {
+        setLoading(false);
+      }
+    };
+  
+    fetchAssets();
+  }, []);
+
+  if (loading) {
+    return (
+      <div className="products">
+        <div className="info">
+          <h1>Assets</h1>
+          <Link to="/add">
+            <button>Add New Asset</button>
+          </Link>
+        </div>
+        <p>Loading assets...</p>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="products">
+        <div className="info">
+          <h1>Assets</h1>
+          <Link to="/add">
+            <button>Add New Asset</button>
+          </Link>
+        </div>
+        <p>{error}</p>
+      </div>
+    );
+  }
+
   return (
     <div className="products">
       <div className="info">
-        <h1>Products</h1>
-        <Link to='/add'>
-          <button>Add New Products</button>
+        <h1>Assets</h1>
+        <Link to="/add">
+          <button>Add New Asset</button>
         </Link>
       </div>
-      <DataTable columns={columns} rows={rows} slug="products"/>
+      <DataTable
+        columns={columns}
+        rows={rows}
+        slug="assets"
+        sx={{ overflowX: 'auto' }}
+      />
     </div>
-  )
-}
+  );
+};
 
-export default Products
+export default Products;

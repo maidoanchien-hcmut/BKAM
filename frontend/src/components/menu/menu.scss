@@ -1,5 +1,5 @@
 @use '../../styles/variables.scss' as *;
-
+@use '../../styles/responsive.scss' as *;
 .menu {
 
     .item {
@@ -12,6 +12,11 @@
         font-size: 12px;
         font-weight: 200;
         color: $soft-color;
+        text-transform: uppercase;
+
+        @include lg{
+          display: none;
+        }
       }
 
       .listItem{
@@ -28,11 +33,17 @@
 
         .listItemTitle {
             font-size: 14px;
+
+            @include lg{
+              display: none;
+            }
         }
 
         &:hover {
             background: $soft-bg;
         }
+
+        
       }
     }
   }
