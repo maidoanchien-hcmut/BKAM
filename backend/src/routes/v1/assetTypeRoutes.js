@@ -14,8 +14,8 @@ const router = express.Router();
 
 // Create a new assetType
 router.post("/", ensureAuthenticated, createAssetType);
-// Create multiple assetTypes
-router.post("/bulk", ensureAuthenticated, createAssetTypes);
+// Create multiple assetTypes (for import purpose)
+router.post("/bulk", createAssetTypes);
 // Get all assetTypes
 router.get("/all", ensureAuthenticated, getAllAssetTypes);
 // Get all assetTypes with pagination, sorting, and search

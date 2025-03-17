@@ -14,8 +14,8 @@ const router = express.Router();
 
 // Create a new location
 router.post("/", ensureAuthenticated, createLocation);
-// Create multiple locations
-router.post("/bulk", ensureAuthenticated, createLocations);
+// Create multiple locations (for import purpose)
+router.post("/bulk", createLocations);
 // Get all locations
 router.get("/all", ensureAuthenticated, getAllLocations);
 // Get all locations with pagination, sorting, and search

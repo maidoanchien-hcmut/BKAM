@@ -1,7 +1,7 @@
 export const menu = [
     {
       id: 1,
-      title: "MAIN",
+      title: "MANAGEMENT",
       listItems: [
         {
           id: 1,
@@ -11,69 +11,93 @@ export const menu = [
         },
         {
           id: 2,
-          title: "Profile",
-          url: "/users/1",
-          icon: "profile.svg",
+          title: "Dashboard",
+          url: "/",
+          icon: "/chart.svg",
         },
-      ],
-    },
-    {
-      id: 2,
-      title: "ASSETS MANAGEMENT",
-      listItems: [
         {
-          id: 1,
-          title: "List",
+          id: 3,
+          title: "Assets",
           url: "/products",
           icon: "/list.svg",
         },
         {
-          id: 2,
-          title: "Lifetime",
-          url: "/lifetime",
-          icon: "/time.svg",
-        },
-        {
-          id: 3,
-          title: "Charts",
-          url: "/posts",
-          icon: "/chart.svg",
-        },
-      ],
-    },
-    {
-      id: 3,
-      title: "general",
-      listItems: [
-        {
-          id: 1,
+          id: 4,
           title: "Hardwares",
           url: "/",
           icon: "element.svg",
         },
         {
-          id: 2,
+          id: 5,
           title: "Softwares",
           url: "/",
           icon: "note.svg",
         },
+      ],
+    },
+    // {
+    //   id: 2,
+    //   title: "MAIN",
+    //   listItems: [
+    //     {
+    //       id: 1,
+    //       title: "Homepage",
+    //       url: "/",
+    //       icon: "home.svg",
+    //     },
+    //     {
+    //       id: 2,
+    //       title: "Profile",
+    //       url: "/users/1",
+    //       icon: "profile.svg",
+    //     },
+    //   ],
+    // },
+    {
+      id: 2,
+      title: "MANAGEMENT (ADMIN)",
+      listItems: [
         {
-          id: 3,
-          title: "Licenses",
+          id: 1,
+          title: "Asset Types",
           url: "/",
           icon: "form.svg",
         },
-        // {
-        //   id: 4,
-        //   title: "Calendar",
-        //   url: "/",
-        //   icon: "calendar.svg",
-        // },
+        {
+          id: 2,
+          title: "Departments",
+          url: "/",
+          icon: "form.svg",
+        },
+        {
+          id: 3,
+          title: "Locations",
+          url: "/",
+          icon: "form.svg",
+        },
+        {
+          id: 4,
+          title: "Roles",
+          url: "/",
+          icon: "form.svg",
+        },
+        {
+          id: 5,
+          title: "Users",
+          url: "/",
+          icon: "form.svg",
+        },
+        {
+          id: 6,
+          title: "Vendors",
+          url: "/",
+          icon: "form.svg",
+        },
       ],
     },
     {
       id: 4,
-      title: "Maintenance",
+      title: "MAINTENANCE",
       listItems: [
         {
           id: 1,
@@ -91,7 +115,7 @@ export const menu = [
     },
     {
       id: 5,
-      title: "Configurations",
+      title: "CONFIGURATION",
       listItems: [
         {
           id: 1,

@@ -2,6 +2,40 @@ const bcrypt = require("bcryptjs");
 const db = require("../models");
 const User = db.User;
 
+// Create a new user
+exports.createUser = async (req, res) => {
+  try {
+    const { Full_Name, Email, Password, Role_ID, Department_ID, Created_By } =
+      req.body;
+    const hashedPassword = await bcrypt.hash(Password, 10);
+
+    const user = await User.create({
+      Full_Name,
+      Email,
+      Password: hashedPassword,
+      Role_ID,
+      Department_ID,
+      Created_At: new Date(),
+      Created_By,
+      Last_Modified: new Date(),
+      Last_Modified_By: Created_By,
+    });
+    res.status(201).json(user);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+};
+
+// Create multiple users
+exports.createUsers = async (req, res) => {
+  try {
+    const users = await User.bulkCreate(req.body);
+    res.status(201).json(users);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+};
+
 // Get all users
 exports.getAllUsers = async (req, res) => {
   try {

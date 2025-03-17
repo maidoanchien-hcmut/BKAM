@@ -1,6 +1,9 @@
 const { Sequelize, Op } = require("sequelize");
 const db = require("../models");
 const Asset = db.Asset;
+const AssetType = db.AssetType;
+const Location = db.Location;
+const Vendor = db.Vendor;
 
 // Create a new asset
 exports.createAsset = async (req, res) => {
@@ -48,7 +51,14 @@ exports.createAssets = async (req, res) => {
 // Get all assets
 exports.getAllAssets = async (req, res) => {
   try {
-    const assets = await Asset.findAll({ where: { isActive: true } });
+    const assets = await Asset.findAll({ 
+      where: { isActive: true },
+      include: [
+        { model: AssetType, attributes: ['Asset_Type_Name'] },
+        { model: Vendor, attributes: ['Vendor_Name'] },
+        { model: Location, attributes: ['Location_Name'] },
+      ],
+    });
     res.status(200).json(assets);
   } catch (error) {
     res.status(500).json({ error: error.message });

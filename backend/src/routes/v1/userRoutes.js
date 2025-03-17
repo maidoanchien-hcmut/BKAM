@@ -1,6 +1,8 @@
 const express = require("express");
 const { ensureAuthenticated } = require("../../middlewares/authMiddleware");
 const {
+  createUser,
+  createUsers,
   getAllUsers,
   getUsers,
   getUserById,
@@ -10,6 +12,10 @@ const {
 
 const router = express.Router();
 
+// Create a new user
+router.post("/", ensureAuthenticated, createUser);
+// Create multiple users
+router.post("/bulk", ensureAuthenticated, createUsers);
 // Get all users
 router.get("/all", ensureAuthenticated, getAllUsers);
 // Get all users with pagination, sorting, and search

@@ -14,10 +14,10 @@ const router = express.Router();
 
 // Create a new asset
 router.post("/", ensureAuthenticated, createAsset);
-// Create multiple assets
-router.post("/bulk", ensureAuthenticated, createAssets);
+// Create multiple assets (for import purpose)
+router.post("/bulk", createAssets);
 // Get all assets
-router.get("/all", ensureAuthenticated, getAllAssets);
+router.get("/all", getAllAssets);
 // Get all assets with pagination, sorting, and search
 router.get("/", ensureAuthenticated, getAssets);
 // Get a single asset by ID

@@ -1,3 +1,5 @@
+@use '../../styles/responsive.scss' as *;
+
 .navbar {
     width: 100%;
     padding: 20px;
@@ -35,6 +37,12 @@
         width: 24px;
         height: 24px;
         cursor: pointer;
+      }
+      
+      .icon{
+        @include sm{
+          display: none;
+        }
       }
   
       .notification {

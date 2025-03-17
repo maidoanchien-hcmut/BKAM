@@ -14,8 +14,8 @@ const router = express.Router();
 
 // Create a new vendor
 router.post("/", ensureAuthenticated, createVendor);
-// Create multiple vendors
-router.post("/bulk", ensureAuthenticated, createVendors);
+// Create multiple vendors (for import purpose)
+router.post("/bulk", createVendors);
 // Get all vendors
 router.get("/all", ensureAuthenticated, getAllVendors);
 // Get all vendors with pagination, sorting, and search
