@@ -1,14 +1,30 @@
 import { Link } from "react-router";
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
 import "./dataTable.scss";
+import axios from 'axios';
 
 const DataTable = ({ columns, rows, slug}) => {
-  const handleDelete = (id) => {
+  const handleDelete = async (id) => {
     console.log(`Deleting item with ID: ${id}`);
     // Add API call or delete logic here
-    // axios.delete(`/api/${slug}/id`)
+    try {
+      await axios.patch(`api/v1/asset/${id}`).then(window.location.reload());
+    } catch (error) {
+      console.error('Error deleting assets:', error);
+    }
   };
+  
+  const handleCopy = async (id) => {
+    console.log(`Create new copy with ID: ${id}`);
 
+    // Add API call or delete logic here
+    try {
+      await axios.post(`api/v1/asset/${id}`).then(window.location.reload());
+    } catch (error) {
+      console.error(`Error creating new copy of instance: ${id}`, error);
+    }
+  };
+  
   const actionColumn = {
     field: "action",
     headerName: "Action",
@@ -24,9 +40,9 @@ const DataTable = ({ columns, rows, slug}) => {
         <div className="delete" onClick={() => handleDelete(params.row.id)}>
           <img src="/delete.svg" alt="Delete" />
         </div>
-        <Link to={`/add`}>
+        <div className="copy" onClick={() => handleCopy(params.row.id)}>
           <img src="/copy.svg" alt="Copy" />
-        </Link>
+        </div>
       </div>
     ),
   };

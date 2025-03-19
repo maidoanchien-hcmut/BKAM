@@ -1,5 +1,6 @@
 const { Sequelize, Op } = require("sequelize");
 const db = require("../models");
+const { now } = require("sequelize/lib/utils");
 const Asset = db.Asset;
 const AssetType = db.AssetType;
 const Location = db.Location;
@@ -30,6 +31,7 @@ exports.createAsset = async (req, res) => {
       Created_By,
       Last_Modified: new Date(),
       Last_Modified_By: Created_By,
+      isActive: true,
     });
     res.status(201).json(asset);
   } catch (error) {
@@ -51,7 +53,7 @@ exports.createAssets = async (req, res) => {
 // Get all assets
 exports.getAllAssets = async (req, res) => {
   try {
-    const assets = await Asset.findAll({ 
+    const assets = await Asset.findAll({
       where: { isActive: true },
       include: [
         { model: AssetType, attributes: ['Asset_Type_Name'] },
@@ -110,19 +112,19 @@ exports.getAssets = async (req, res) => {
 
     const searchCondition = search
       ? {
-          [Op.or]: [
-            Sequelize.where(
-              Sequelize.fn("LOWER", Sequelize.col("Asset_Name")),
-              "LIKE",
-              `%${search.toLowerCase()}%`
-            ),
-            Sequelize.where(
-              Sequelize.fn("LOWER", Sequelize.col("Status")),
-              "LIKE",
-              `%${search.toLowerCase()}%`
-            ),
-          ],
-        }
+        [Op.or]: [
+          Sequelize.where(
+            Sequelize.fn("LOWER", Sequelize.col("Asset_Name")),
+            "LIKE",
+            `%${search.toLowerCase()}%`
+          ),
+          Sequelize.where(
+            Sequelize.fn("LOWER", Sequelize.col("Status")),
+            "LIKE",
+            `%${search.toLowerCase()}%`
+          ),
+        ],
+      }
       : {};
 
     // Fetch assets with pagination, sorting, and search
@@ -212,19 +214,49 @@ exports.deleteAsset = async (req, res) => {
 };
 
 // Soft delete a asset
-// exports.deleteAsset = async (req, res) => {
-//   try {
-//     const { id } = req.params;
-//     const asset = await Asset.findByPk(id, {
-//       where: { isActive: true },
-//     });
-//     if (!asset) return res.status(404).json({ message: "Asset not found" });
+exports.softDeleteAsset = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const asset = await Asset.findByPk(id);
+    if (!asset) return res.status(404).json({ message: "Asset not found" });
 
-//     await asset.update({
-//       isActive: false,
-//     });
-//     res.status(200).json({ message: "Asset deleted successfully" });
-//   } catch (error) {
-//     res.status(500).json({ error: error.message });
-//   }
-// };
+    await asset.update({
+      isActive: false,
+    });
+    res.status(200).json({ message: "Asset deleted successfully" });
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+};
+
+exports.copyAsset = async (req, res) => {
+  try {
+    const { id } = req.params;
+    console.log('ID nhận được:', id);
+    const asset = await Asset.findByPk(id);
+    console.log('Tài sản gốc:', asset);
+    console.log(`Tổng số tài sản: ${await Asset.count()}`);
+    if (!asset) return res.status(404).json({ message: "Asset not found" });
+
+    const copyData = {
+      Asset_Name: asset.Asset_Name + ' (Copy)',
+      Asset_Type_ID: asset.Asset_Type_ID,
+      Vendor_ID: asset.Vendor_ID,
+      Location_ID: asset.Location_ID,
+      Purchase_Date: asset.Purchase_Date,
+      Warranty_Expiration: asset.Warranty_Expiration,
+      Status: asset.Status,
+      Created_At: new Date(),
+      Created_By: asset.Created_By,
+      Last_Modified: new Date(),
+      Last_Modified_By: asset.Last_Modified_By,
+      isActive: asset.isActive,
+    };
+    console.log('Dữ liệu bản sao:', copyData);
+    const copy = await Asset.create(copyData);
+    console.log('Bản sao đã tạo:', copy);
+    res.status(201).json(copy);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+};
