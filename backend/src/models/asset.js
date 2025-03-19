@@ -4,19 +4,19 @@ const { Model, DataTypes } = require('sequelize');
 module.exports = (sequelize) => {
   class Asset extends Model {
     static associate(models) {
-      
+
       this.belongsTo(models.Location, {
         foreignKey: "Location_ID",
         onDelete: "SET NULL",
         onUpdate: "CASCADE",
       });
-      
+
       this.belongsTo(models.AssetType, {
         foreignKey: "Asset_Type_ID",
         onDelete: "SET NULL",
         onUpdate: "CASCADE",
       });
-    
+
       this.belongsTo(models.Vendor, {
         foreignKey: "Vendor_ID",
         onDelete: "SET NULL",
@@ -34,7 +34,6 @@ module.exports = (sequelize) => {
     Asset_Name: {
       type: DataTypes.STRING(255),
       allowNull: false,
-      unique: true,
     },
     Asset_Type_ID: {
       type: DataTypes.INTEGER,

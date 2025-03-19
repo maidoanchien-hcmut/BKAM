@@ -8,23 +8,29 @@ const {
   getAssetById,
   updateAsset,
   deleteAsset,
+  softDeleteAsset,
+  copyAsset,
 } = require("../../controllers/assetController");
 
 const router = express.Router();
 
 // Create a new asset
-router.post("/", ensureAuthenticated, createAsset);
+router.post("/", createAsset);
 // Create multiple assets (for import purpose)
 router.post("/bulk", createAssets);
 // Get all assets
 router.get("/all", getAllAssets);
 // Get all assets with pagination, sorting, and search
-router.get("/", ensureAuthenticated, getAssets);
+router.get("/", getAssets);
 // Get a single asset by ID
-router.get("/:id", ensureAuthenticated, getAssetById);
-// Update a asset
-router.put("/:id", ensureAuthenticated, updateAsset);
-// Delete a asset
-router.delete("/:id", ensureAuthenticated, deleteAsset);
+router.get("/:id", getAssetById);
+// Update an asset
+router.put("/:id", updateAsset);
+// Delete an asset
+router.delete("/:id", deleteAsset);
 
+// Soft Delete an asset:
+router.patch('/:id', softDeleteAsset);
+// Create new asset through copying:
+router.post('/:id', copyAsset);
 module.exports = router;
