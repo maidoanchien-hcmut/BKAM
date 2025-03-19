@@ -1,19 +1,19 @@
 const express = require("express");
 const { ensureAuthenticated } = require("../../middlewares/authMiddleware");
 const {
-  createAsset,
-  createAssets,
-  getAllAssets,
-  getAssets,
-  getAssetById,
-  updateAsset,
-  deleteAsset,
+    createAsset,
+    createAssets,
+    getAllAssets,
+    getAssets,
+    getAssetById,
+    updateAsset,
+    deleteAsset,
 } = require("../../controllers/assetController");
 
 const router = express.Router();
 
 // Create a new asset
-router.post("/", ensureAuthenticated, createAsset);
+router.post("/", createAsset);
 // Create multiple assets (for import purpose)
 router.post("/bulk", createAssets);
 // Get all assets
