@@ -11,12 +11,7 @@ const app = express();
 require("./src/config/passport")(passport);
 
 app.use(bodyParser.json());
-app.use(
-  cors({
-    origin: process.env.CLIENT_URL,
-    methods: ["POST", "GET", "PUT", "DELETE"],
-  })
-);
+app.use(cors());
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));

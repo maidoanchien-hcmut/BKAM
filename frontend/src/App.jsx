@@ -1,5 +1,5 @@
-import { Home, Hardwares, Licenses, Products, Softwares, Login, Product } from "./pages/index.jsx";
-import { Navbar, Footer, Menu, Add, DataTable } from "./components/index.jsx";
+import { Home, Hardwares, Licenses, Assets, Softwares, Login, Asset } from "./pages/index.jsx";
+import { Navbar, Footer, Menu, Add } from "./components/index.jsx";
 import "./styles/index.scss";
 import { RouterProvider, createBrowserRouter, Outlet } from "react-router";
 function App() {
@@ -26,11 +26,11 @@ function App() {
       element: <Layout/>,
       children: [
         { path: "/", element: <Home /> },
-        { path: "/products", element: <Products /> },
+        { path: "/assets", element: <Assets /> },
         { path: "/softwares", element: <Softwares /> },
         { path: "/hardwares", element: <Hardwares /> },
         { path: "/licenses", element: <Licenses /> },
-        { path: "/products/:id", element: <Product /> },
+        { path: "/assets/:id", element: <Asset /> },
         { path: "/add", element: <Add />}
       ],
     },
