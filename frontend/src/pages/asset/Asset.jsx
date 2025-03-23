@@ -13,6 +13,18 @@ const Asset = () => {
   const [assetInfo, setAssetInfo] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [successMessage, setSuccessMessage] = useState(null); // State for success message
+  const [isEditing, setIsEditing] = useState(false);
+  const [formData, setFormData] = useState({
+    Asset_Name: '',
+    Asset_Type_ID: '',
+    Status: '',
+    Purchase_Date: '',
+    Warranty_Expiration: '',
+    Created_By: '',
+    Location_ID: '',
+    Last_Modified_By: '',
+  });
 
   useEffect(() => {
     const fetchAssetInfo = async () => {
@@ -21,6 +33,16 @@ const Asset = () => {
         console.log("API response:", response.data); // Log the API response
         if (response.data) {
           setAssetInfo(response.data);
+          setFormData({
+            Asset_Name: response.data.Asset_Name,
+            Asset_Type_ID: response.data.Asset_Type_ID,
+            Status: response.data.Status,
+            Purchase_Date: response.data.Purchase_Date.split('T')[0],
+            Warranty_Expiration: response.data.Warranty_Expiration.split('T')[0],
+            Created_By: response.data.Created_By,
+            Location_ID: response.data.Location_ID,
+            Last_Modified_By: response.data.Last_Modified_By,
+          });
         } else {
           setError("No data available.");
         }
@@ -35,8 +57,46 @@ const Asset = () => {
 
   const closeModal = () => {
     setModalIsOpen(false);
+    setError(null);
     navigate("/assets");
   };
+
+  const handleEdit = () => {
+    setIsEditing(true);
+    setError(null);
+  };
+
+  const handleCancel = () => {
+    setIsEditing(false);
+    setError(null);
+  };
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prevData) => ({
+      ...prevData,
+      [name]: value,
+    }));
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      const response = await axios.put(`/api/v1/asset/${id}`, formData);
+      console.log("Update response:", response.data);
+      setAssetInfo(response.data);
+      setIsEditing(false);
+      setError(null);
+      setSuccessMessage("Asset updated successfully!"); // Set success message
+      setTimeout(() => {
+        setSuccessMessage(null); // Clear success message after 3 seconds
+      }, 3000);
+    } catch (error) {
+      console.error("Error updating asset:", error);
+      setError(error.message);
+    }
+  };
+
   const formatDate = (dateString) => {
     const options = {
       hour: '2-digit',
@@ -48,6 +108,7 @@ const Asset = () => {
     };
     return new Date(dateString).toLocaleDateString(undefined, options);
   };
+
   return (
     <Modal
       isOpen={modalIsOpen}
@@ -66,7 +127,8 @@ const Asset = () => {
 
         {loading && <p>Loading...</p>}
         {error && <p>Error: {error}</p>}
-        {assetInfo && (
+        {successMessage && <p className="success-message">{successMessage}</p>}
+        {assetInfo && !isEditing && (
           <div className="asset-info-container">
             <div className="asset-info">
               <div className="asset-info-row">
@@ -104,6 +166,104 @@ const Asset = () => {
               </div>
             </div>
           </div>
+        )}
+        {isEditing && (
+          <form onSubmit={handleSubmit} className="edit-form">
+            <div className="form-group">
+              <label htmlFor="Asset_Name">Name:</label>
+              <input
+                type="text"
+                id="Asset_Name"
+                name="Asset_Name"
+                value={formData.Asset_Name}
+                onChange={handleChange}
+              />
+            </div>
+            <div className="form-group">
+              <label htmlFor="Asset_Type_ID">Type:</label>
+              <input
+                type="text"
+                id="Asset_Type_ID"
+                name="Asset_Type_ID"
+                value={formData.Asset_Type_ID}
+                onChange={handleChange}
+              />
+            </div>
+            <div className="form-group">
+              <label htmlFor="Status">Status:</label>
+              <input
+                type="text"
+                id="Status"
+                name="Status"
+                value={formData.Status}
+                onChange={handleChange}
+              />
+            </div>
+            <div className="form-group">
+              <label htmlFor="Purchase_Date">Purchased Date:</label>
+              <input
+                type="date"
+                id="Purchase_Date"
+                name="Purchase_Date"
+                value={formData.Purchase_Date}
+                onChange={handleChange}
+              />
+            </div>
+            <div className="form-group">
+              <label htmlFor="Warranty_Expiration">Warranty Expiration:</label>
+              <input
+                type="date"
+                id="Warranty_Expiration"
+                name="Warranty_Expiration"
+                value={formData.Warranty_Expiration}
+                onChange={handleChange}
+              />
+            </div>
+            <div className="form-group">
+              <label htmlFor="Created_By">Created By:</label>
+              <input
+                type="text"
+                id="Created_By"
+                name="Created_By"
+                value={formData.Created_By}
+                onChange={handleChange}
+              />
+            </div>
+            <div className="form-group">
+              <label htmlFor="Location_ID">Location:</label>
+              <input
+                type="text"
+                id="Location_ID"
+                name="Location_ID"
+                value={formData.Location_ID}
+                onChange={handleChange}
+              />
+            </div>
+            <div className="form-group">
+              <label htmlFor="Last_Modified_By">Last Modified By:</label>
+              <input
+                type="text"
+                id="Last_Modified_By"
+                name="Last_Modified_By"
+                value={formData.Last_Modified_By}
+                onChange={handleChange}
+              />
+            </div>
+            <div className="button-group">
+              <button type="submit" className="save-button">
+                Save
+              </button>
+              <button type="button" onClick={handleCancel} className="cancel-button">
+                Cancel
+              </button>
+            </div>
+          </form>
+        )}
+        {!isEditing && (
+          <button onClick={handleEdit} className="edit-button">
+            <img src="/edit.svg" alt="Edit" />
+            Edit
+          </button>
         )}
       </div>
     </Modal>
