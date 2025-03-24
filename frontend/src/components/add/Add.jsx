@@ -92,24 +92,24 @@ const Add = () => {
     return (
         <div className="add-asset-container">
             <div className="header">
-                <h2>THÊM MỚI TÀI SẢN</h2>
+                <h2>ADD ASSETS</h2>
                 <div className="header-buttons">
                     <button type="button" onClick={handleSaveDraft} className="save-draft-btn">
-                        LƯU BẢN NHÁP
+                        SAVE DRAFT
                     </button>
                     <button type="submit" form="add-asset-form" className="submit-btn">
-                        THÊM
+                        ADD
                     </button>
                 </div>
             </div>
 
             <div className="form-section">
-                <h3>THÔNG TIN TÀI SẢN</h3>
+                <h3>ASSET INFORMATION</h3>
                 <div className="form-content">
                     <form id="add-asset-form" onSubmit={handleSubmit}>
                         <div className="form-left">
                             <div className="form-group">
-                                <label>TÊN TÀI SẢN</label>
+                                <label>ASSET NAME</label>
                                 <input
                                     type="text"
                                     name="Asset_Name"
@@ -121,14 +121,14 @@ const Add = () => {
                             </div>
 
                             <div className="form-group">
-                                <label>LOẠI TÀI SẢN</label>
+                                <label>ASSET TYPE</label>
                                 <select
                                     name="Asset_Type_ID"
                                     value={formData.Asset_Type_ID}
                                     onChange={handleChange}
                                     required
                                 >
-                                    <option value="">Chọn loại tài sản</option>
+                                    <option value="">Select asset type</option>
                                     {assetTypes.map((type) => (
                                         <option key={type.Asset_Type_ID} value={type.Asset_Type_ID}>
                                             {type.Asset_Type_Name}
@@ -138,36 +138,36 @@ const Add = () => {
                             </div>
 
                             <div className="form-group">
-                                <label>SỐ LƯỢNG</label>
+                                <label>QUANTITY</label>
                                 <input type="text" value="1" disabled />
                             </div>
 
                             <div className="form-group">
-                                <label>ĐƠN GIÁ</label>
+                                <label>UNIT PRICE</label>
                                 <input type="text" placeholder="VNĐ" />
                             </div>
 
                             <div className="form-group">
-                                <label>MÔ TẢ</label>
+                                <label>DESCRIPTION</label>
+                                <input type="text" />
+                            </div>
+
+                            <div className="form-group">
+                                <label>ASSET ID</label>
                                 <input type="text" />
                             </div>
                         </div>
 
                         <div className="form-right">
                             <div className="form-group">
-                                <label>SỐ SERIAL</label>
-                                <input type="text" />
-                            </div>
-
-                            <div className="form-group">
-                                <label>NHÀ CUNG CẤP</label>
+                                <label>VENDOR</label>
                                 <select
                                     name="Vendor_ID"
                                     value={formData.Vendor_ID}
                                     onChange={handleChange}
                                     required
                                 >
-                                    <option value="">Chọn nhà cung cấp</option>
+                                    <option value="">Select vendor</option>
                                     {vendors.map((vendor) => (
                                         <option key={vendor.Vendor_ID} value={vendor.Vendor_ID}>
                                             {vendor.Vendor_Name}
@@ -177,7 +177,7 @@ const Add = () => {
                             </div>
 
                             <div className="form-group">
-                                <label>NGÀY MUA</label>
+                                <label>PURCHASE DATE</label>
                                 <input
                                     type="datetime-local"
                                     name="Purchase_Date"
@@ -188,7 +188,7 @@ const Add = () => {
                             </div>
 
                             <div className="form-group">
-                                <label>NGÀY HẾT HẠN</label>
+                                <label>WARRANTY EXPIRATION</label>
                                 <input
                                     type="datetime-local"
                                     name="Warranty_Expiration"
@@ -199,14 +199,14 @@ const Add = () => {
                             </div>
 
                             <div className="form-group">
-                                <label>VỊ TRÍ HIỆN TẠI</label>
+                                <label>LOCATION</label>
                                 <select
                                     name="Location_ID"
                                     value={formData.Location_ID}
                                     onChange={handleChange}
                                     required
                                 >
-                                    <option value="">Chọn vị trí</option>
+                                    <option value="">Select location</option>
                                     {locations.map((location) => (
                                         <option
                                             key={location.Location_ID}
@@ -219,18 +219,18 @@ const Add = () => {
                             </div>
 
                             <div className="form-group">
-                                <label>TÌNH TRẠNG</label>
+                                <label>STATUS</label>
                                 <select
                                     name="Status"
                                     value={formData.Status}
                                     onChange={handleChange}
                                     required
                                 >
-                                    <option value="In Use">Đang sử dụng</option>
-                                    <option value="In Repair">Đang sửa chữa</option>
-                                    <option value="Decommissioned">Thanh lý</option>
-                                    <option value="In Storage">Lưu kho</option>
-                                    <option value="Expired">Hết hạn</option>
+                                    <option value="In Use">In Use</option>
+                                    <option value="In Repair">In Repair</option>
+                                    <option value="Decommissioned">Decommissioned</option>
+                                    <option value="In Storage">In Storage</option>
+                                    <option value="Expired">Expired</option>
                                 </select>
                             </div>
                         </div>
