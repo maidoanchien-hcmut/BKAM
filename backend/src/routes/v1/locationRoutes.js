@@ -1,13 +1,13 @@
 const express = require("express");
 const { ensureAuthenticated } = require("../../middlewares/authMiddleware");
 const {
-  createLocation,
-  createLocations,
-  getAllLocations,
-  getLocations,
-  getLocationById,
-  updateLocation,
-  deleteLocation,
+    createLocation,
+    createLocations,
+    getAllLocations,
+    getLocations,
+    getLocationById,
+    updateLocation,
+    deleteLocation,
 } = require("../../controllers/locationController");
 
 const router = express.Router();
@@ -17,7 +17,7 @@ router.post("/", ensureAuthenticated, createLocation);
 // Create multiple locations (for import purpose)
 router.post("/bulk", createLocations);
 // Get all locations
-router.get("/all", ensureAuthenticated, getAllLocations);
+router.get("/all", getAllLocations);
 // Get all locations with pagination, sorting, and search
 router.get("/", ensureAuthenticated, getLocations);
 // Get a single location by ID
