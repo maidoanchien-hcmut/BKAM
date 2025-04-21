@@ -1,7 +1,16 @@
 const bcrypt = require("bcryptjs");
 const db = require("../models");
 const User = db.User;
-
+exports.userList = async (req, res) => {
+  try {
+    const users = await User.findAll({
+      attributes: ["User_ID", "Full_Name"],
+    });
+    res.status(200).json(users);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+}
 // Create a new user
 exports.createUser = async (req, res) => {
   try {

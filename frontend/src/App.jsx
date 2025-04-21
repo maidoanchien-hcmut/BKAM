@@ -1,4 +1,7 @@
-import { Home, Hardwares, Licenses, Assets, Softwares, Login, Asset } from "./pages/index.jsx";
+import { Home, Hardwares, Licenses, Assets, 
+  Softwares, Login, Asset, IncidentsAndMaintenances,
+  AddIncidentsMaintenances
+} from "./pages/index.jsx";
 import { Navbar, Footer, Menu, Add } from "./components/index.jsx";
 import "./styles/index.scss";
 import { RouterProvider, createBrowserRouter, Outlet } from "react-router";
@@ -31,7 +34,9 @@ function App() {
         { path: "/hardwares", element: <Hardwares /> },
         { path: "/licenses", element: <Licenses /> },
         { path: "/assets/:id", element: <Asset /> },
-        { path: "/add", element: <Add />}
+        { path: "/add", element: <Add />},
+        { path: "/incidents-maintenances", element: <IncidentsAndMaintenances /> },
+        { path: "/incidents-maintenances/add", element: <AddIncidentsMaintenances /> },
       ],
     },
     {
