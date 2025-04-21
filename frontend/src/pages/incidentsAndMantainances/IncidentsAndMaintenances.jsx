@@ -4,6 +4,7 @@ import { Link } from 'react-router'
 import { useEffect, useState } from 'react';
 import axios from 'axios';
 import { useNavigate } from "react-router-dom";
+import Swal from 'sweetalert2';
 const columns = [
   {
     field: 'id',
@@ -140,15 +141,35 @@ const IncidentsAndMaintenances = () => {
       navigate(`/incidents-maintenances/${id}`);
     },
     handleDelete: async (id) => {
-      const confirmDelete = window.confirm("Are you sure you want to delete this incident?");
-      if (!confirmDelete) return;
-      try {
-        await axios.delete(`api/v1/incidents-maintenances/delete/${id}`).then(window.location.reload())
-        alert("Incident deleted successfully")
-      } catch (error) {
-        alert("Error deleting incident. Please try again later.");
-      }
+      const result = await Swal.fire({
+        title: 'Are you sure?',
+        text: "This incident will be permanently deleted!",
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#d33',
+        cancelButtonColor: '#3085d6',
+        confirmButtonText: 'Yes, delete it!'
+      });
 
+      if (result.isConfirmed) {
+        try {
+          await axios.delete(`api/v1/incidents-maintenances/delete/${id}`);
+          Swal.fire(
+            'Deleted!',
+            'The incident has been deleted.',
+            'success'
+          ).then(() => {
+            window.location.reload(); // reload sau khi user xác nhận
+          });
+        } catch (error) {
+          Swal.fire(
+            'Error!',
+            'Could not delete the incident. Please try again.',
+            'error'
+          );
+          console.error("Delete error:", error);
+        }
+      }
     },
   }
   return (
