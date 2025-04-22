@@ -5,7 +5,7 @@ const DataTable2 = ({ columns, rows, totalRecords, paginationModel, onPagination
   const actionColumn = {
     field: "action",
     headerName: "Action",
-    width: 200,
+    flex: 1,
     headerAlign:'center',
     renderCell: (params) => (
       <div className="action">

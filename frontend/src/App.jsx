@@ -1,6 +1,6 @@
 import { Home, Hardwares, Licenses, Assets, 
   Softwares, Login, Asset, IncidentsAndMaintenances,
-  AddIncidentsMaintenances
+  AddIncidentsMaintenances, EditIncidentsMaintenances
 } from "./pages/index.jsx";
 import { Navbar, Footer, Menu, Add } from "./components/index.jsx";
 import "./styles/index.scss";
@@ -37,6 +37,7 @@ function App() {
         { path: "/add", element: <Add />},
         { path: "/incidents-maintenances", element: <IncidentsAndMaintenances /> },
         { path: "/incidents-maintenances/add", element: <AddIncidentsMaintenances /> },
+        { path: "/incidents-maintenances/edit/:id", element: <EditIncidentsMaintenances /> },
       ],
     },
     {

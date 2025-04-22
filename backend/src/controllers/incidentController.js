@@ -1,6 +1,55 @@
 const db = require("../models/index");
 
 module.exports = {
+  editIncident: async (req, res) => {
+    const { id } = req.params;
+    const { Asset_ID, Description, User_ID, Status, Note } = req.body;
+    try {
+      const incident = await db.Incident.findOne({ where: { Incident_ID: id } });
+      if (!incident) {
+        return res.status(404).json({ message: "Incident not found" });
+      }
+      await incident.update({
+        Asset_ID: Asset_ID,
+        Description: Description,
+        User_ID: User_ID,
+        Status: Status,
+        Note: Note,
+      });
+      res.status(200).json(incident);
+    } catch (error) {
+      console.error("Error updating incident:", error);
+      res.status(500).json({ message: "Internal server error" });
+    }
+
+  },
+  getById: async (req, res) => {
+    const { id } = req.params;
+    try {
+      const incident = await db.Incident.findOne({
+        where: { Incident_ID: id},
+        include: [
+          {
+            model: db.User,
+            attributes: ["Full_Name"],
+          },
+          {
+            model: db.Asset,
+            attributes: ["Asset_Name"],
+          },
+        ],
+      })
+      if (!incident) {
+        return res.status(404).json({ message: "Incident not found" });
+      }
+      incident.setDataValue("User_Name", incident.User.Full_Name)
+      incident.setDataValue("Asset_Name", incident.Asset.Asset_Name)
+      res.status(200).json(incident);
+    } catch (error) {
+      console.error("Error fetching incident:", error);
+      res.status(500).json({ message: "Internal server error" });
+    }
+  },
   deleteIncident: async (req, res) => {
     try {
       const { id } = req.params;

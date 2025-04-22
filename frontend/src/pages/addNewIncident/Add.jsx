@@ -1,12 +1,14 @@
 import './Add.scss';
 import { useState, useEffect, use } from 'react';
 import axios from 'axios';
-
+import { useNavigate } from 'react-router-dom';
+import Swal from 'sweetalert2';
 const Add = () => {
   const [assets, setAssets] = useState([]);
   const [users, setUsers] = useState([]);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(true);
+  const navigate = useNavigate();
 
   const [formData, setFormData] = useState({
     Asset_ID: '',
@@ -40,10 +42,26 @@ const Add = () => {
     try {
       const response = await axios.post('/api/v1/incidents-maintenances/create', formData);
       // Optionally, you can reset the form or redirect the user
-      alert("Asset added successfully!");
+      Swal.fire({
+        icon: "success",
+        title: "Success",
+        text: "Incident added successfully!",
+      });
+      //reset the form data
+      setFormData({
+        Asset_ID: '',
+        Description: '',
+        User_ID: '',
+        Status: 'Approved',
+        Note: '',
+      });
+      navigate('/incidents-maintenances');
     } catch (error) {
-      console.error('Error adding incident:', error);
-      alert("Asset added successfully!");
+      Swal.fire({
+        icon: "error",
+        title: "Oops...",
+        text: "Error adding incident. Please try again.",
+      });
     }
   }
   if (loading) {
@@ -95,11 +113,14 @@ const Add = () => {
             </div>
             
             <div className='form-row'>
-              <label htmlFor="description">Incident Description:</label>
+              <label htmlFor="description">Incident Description: <br /> {formData.Description.length} / 500</label>
               <textarea 
               id="description" 
               name="Description" 
               rows={4} onChange={handleChange}
+              placeholder='Describe the incident...'
+              maxLength={500}
+              required
               >
               </textarea>
             </div>
@@ -127,7 +148,7 @@ const Add = () => {
               <label htmlFor="status">Status:</label>
               <select 
               id="status" 
-              name="status" 
+              name="Status" 
               defaultValue="Approved"
               onChange={handleChange}
               required
@@ -139,10 +160,11 @@ const Add = () => {
             </div>
 
             <div className="form-row">
-              <label htmlFor="note">Note:</label>
+              <label htmlFor="note">Note: <br />{formData.Note.length} / 500</label>
               <textarea 
               id="note" 
-              name="note" 
+              name="Note" 
+              maxLength={500}
               rows={4}
               onChange={handleChange}
               ></textarea>

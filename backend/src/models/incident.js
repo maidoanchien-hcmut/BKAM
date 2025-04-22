@@ -35,7 +35,7 @@ module.exports = (sequelize) => {
         allowNull: false,
       },
       Status: {
-        type: DataTypes.ENUM("Approved", "Inprogress", "Completed"),
+        type: DataTypes.ENUM("Approved", "In Progress", "Completed"),
         allowNull: false,
         defaultValue: "Approved",
       },

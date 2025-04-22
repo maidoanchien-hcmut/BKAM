@@ -3,7 +3,6 @@ import DataTable2 from '../../components/dataTable2/DataTable2'
 import { Link } from 'react-router'
 import { useEffect, useState } from 'react';
 import axios from 'axios';
-import { useNavigate } from "react-router-dom";
 import Swal from 'sweetalert2';
 const columns = [
   {
@@ -67,7 +66,6 @@ const IncidentsAndMaintenances = () => {
   });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const navigate = useNavigate();
   useEffect(()=>{
     const fetchIncidentsAndMaintenances = async () => {
       setLoading(true);
@@ -104,9 +102,6 @@ const IncidentsAndMaintenances = () => {
         <div className="info">
           <div className="title">Incidents & Maintenances</div>
           <div className="button">
-            {/* <Link to="/add">
-              <button>Recycle Bin</button>
-            </Link> */}
             <Link to="/add">
               <button>Add New Incident</button>
             </Link>
@@ -137,8 +132,55 @@ const IncidentsAndMaintenances = () => {
   }
 
   const actionHandler = {
-    handleView: (id) => {
-      navigate(`/incidents-maintenances/${id}`);
+    handleView: async (id) => {
+      try {
+        Swal.fire({
+          title: 'Loading...',
+          text: 'Fetching incident details...',
+          allowOutsideClick: false,
+          allowEscapeKey: false,
+          didOpen: () => {
+            Swal.showLoading();
+          },
+        });
+
+        const res = await axios.get(`api/v1/incidents-maintenances/${id}`)
+        const incident = { ...res.data, 
+          createdAt: new Date(res.data.createdAt).toLocaleString(), 
+          updatedAt: new Date(res.data.updatedAt).toLocaleString() };
+        Swal.fire({
+          title: "Incident Details",
+          html: `
+            <div style="text-align: left;  line-height: 2; max-height: 500px; overflow-y: auto;">
+              <p><strong>Asset Id: </strong>${incident.Asset_ID}</p>
+              <p><strong>Asset Name: </strong>${incident.Asset_Name}</p>
+              <p><strong>Reporter Id: </strong>${incident.User_ID}</p>
+              <p><strong>Reporter Name: </strong>${incident.User_Name}</p>
+              <p><strong>Status: </strong> <span style="font-weight: 500;">${incident.Status}</span></p>
+              <p><strong>Description: </strong>${incident.Description}</p>
+              <p><strong>Note: </strong>${incident.Note}</p>
+              <p><strong>Reported At: </strong>${incident.createdAt}</p>
+              <p><strong>Updated At: </strong>${incident.updatedAt}</p>
+            </div>
+          `,
+
+          // icon: 'info',
+          showCancelButton: true,
+          confirmButtonText: 'Edit',
+          width: '600px',
+        }).then((result) => {
+          if (result.isConfirmed) {
+            window.location.href = `/incidents-maintenances/edit/${id}`;
+          }
+        })
+      } catch (error) {
+        Swal.fire({
+          icon: 'error',
+          title: 'Error',
+          text: 'Could not fetch incident details. Please try again.',
+        })
+      }
+      
     },
     handleDelete: async (id) => {
       const result = await Swal.fire({
@@ -153,13 +195,21 @@ const IncidentsAndMaintenances = () => {
 
       if (result.isConfirmed) {
         try {
+          Swal.fire({
+            text: 'Deleting Incident...',
+            allowOutsideClick: false,
+            allowEscapeKey: false,
+            didOpen: () => {
+              Swal.showLoading();
+            },
+          });
           await axios.delete(`api/v1/incidents-maintenances/delete/${id}`);
           Swal.fire(
             'Deleted!',
             'The incident has been deleted.',
             'success'
           ).then(() => {
-            window.location.reload(); // reload sau khi user xác nhận
+            setRows((prevRows) => prevRows.filter((row) => row.id !== id));
           });
         } catch (error) {
           Swal.fire(
