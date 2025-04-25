@@ -1,6 +1,7 @@
 import { DataGrid, GridToolbar } from "@mui/x-data-grid";
 import "./dataTable.scss";
 
+// Reusable DataTable with server-side pagination
 const DataTable2 = ({ columns, rows, totalRecords, paginationModel, onPaginationChange, handler = {} }) => {
   const actionColumn = {
     field: "action",
