@@ -17,9 +17,14 @@ module.exports = (sequelize) => {
       }),
       this.belongsTo(models.Asset, {
         foreignKey: "Asset_ID",
+        onDelete: "CASCADE",
+        onUpdate: "CASCADE",
+      }),
+      this.hasMany(models.StatusHistory, {
+        foreignKey: "Incident_ID",
         onDelete: "SET NULL",
         onUpdate: "CASCADE",
-      })
+      });
     }
   }
 
@@ -54,6 +59,25 @@ module.exports = (sequelize) => {
       collate: "utf8mb4_bin",
     }
   );
-
+  Incident.afterUpdate( async (Incident, options) => {
+    const prevStatus = Incident._previousDataValues.Status;
+    const newStatus = Incident.Status;
+    if (newStatus !== prevStatus) {
+      const StatusHistory = sequelize.models.StatusHistory;
+      await StatusHistory.create({
+        Incident_ID: Incident.Incident_ID,
+        Status: newStatus,
+        TimeStamps: new Date(),
+      });
+    }
+  })
+  Incident.afterCreate( async (Incident, options) => {
+    const StatusHistory = sequelize.models.StatusHistory;
+    await StatusHistory.create({
+      Incident_ID: Incident.Incident_ID,
+      Status: Incident.Status,
+      TimeStamps: new Date(),
+    });
+  })
   return Incident;
 };

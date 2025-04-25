@@ -37,6 +37,10 @@ module.exports = {
             model: db.Asset,
             attributes: ["Asset_Name"],
           },
+          {
+            model: db.StatusHistory,
+            attributes: ["Status", "TimeStamps"]
+          }
         ],
       })
       if (!incident) {
