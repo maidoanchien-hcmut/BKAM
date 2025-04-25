@@ -155,7 +155,7 @@ exports.getAssetById = async (req, res) => {
     // const asset = await Asset.findByPk(id);
     const asset = await Asset.findByPk(id, {
       where: { isActive: true },
-  });
+    });
     if (!asset) return res.status(404).json({ message: "Asset not found" });
     res.status(200).json(asset);
   } catch (error) {
