@@ -148,6 +148,12 @@ const IncidentsAndMaintenances = () => {
         const incident = { ...res.data, 
           createdAt: new Date(res.data.createdAt).toLocaleString(), 
           updatedAt: new Date(res.data.updatedAt).toLocaleString() };
+        let statusHistoryHTML = '';
+        incident.StatusHistories.forEach(history => {
+          statusHistoryHTML += `
+            <p><strong>Status: </strong>${history.Status} <strong>At: </strong>${new Date(history.TimeStamps).toLocaleString()}</p>
+          `;
+        });
         Swal.fire({
           title: "Incident Details",
           html: `
@@ -161,6 +167,10 @@ const IncidentsAndMaintenances = () => {
               <p><strong>Note: </strong>${incident.Note}</p>
               <p><strong>Reported At: </strong>${incident.createdAt}</p>
               <p><strong>Updated At: </strong>${incident.updatedAt}</p>
+              <hr>
+              <h3>Status History</h3>
+              ${statusHistoryHTML}
+
             </div>
           `,
 
