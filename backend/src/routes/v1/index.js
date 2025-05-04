@@ -27,5 +27,6 @@ router.use("/maintenance", maintenanceRoutes);
 router.use("/software-status", softwareStatusRoutes);
 router.use("/user", userRoutes);
 router.use("/auth", authRoutes);
+router.use("/incidents-maintenances", require("./incidentRoutes"));
 
 module.exports = router;

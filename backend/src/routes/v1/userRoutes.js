@@ -8,9 +8,14 @@ const {
   getUserById,
   updateUser,
   deleteUser,
+  userList,
 } = require("../../controllers/userController");
 
 const router = express.Router();
+
+
+// Get list of users, only id and name included (prevents sending sensitive data)
+router.get("/list", userList)
 
 // Create a new user
 router.post("/", ensureAuthenticated, createUser);

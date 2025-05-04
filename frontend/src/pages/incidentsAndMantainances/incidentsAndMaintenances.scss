@@ -1,0 +1,55 @@
+.incidents-maintenances {
+  padding: 20px;
+  width: 100%;
+  box-sizing: border-box;
+
+  .info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+
+    .title {
+      font-size: 2rem;
+      margin: 0;
+    }
+
+    button {
+      margin: 0 10px;
+      padding: 10px 20px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+
+      &:hover {
+        background-color: #0056b3;
+      }
+    }
+  }
+
+  @media (max-width: 768px) {
+
+    /* Tablet and below */
+    .info {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      /* Space between elements when stacked */
+
+      h1 {
+        font-size: 1.5rem;
+      }
+
+      button {
+        width: 100%;
+        /* Full-width button on smaller screens */
+        padding: 12px;
+      }
+    }
+  }
+}
